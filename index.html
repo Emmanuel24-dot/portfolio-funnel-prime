@@ -20,7 +20,7 @@
 <!-- ===================== NAV FIXE ===================== -->
 <header class="site-header" id="header">
   <nav class="nav" aria-label="Navigation principale">
-    <a href="#accueil" class="logo" aria-label="Funnel Prime, accueil"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8B0FF"/><stop offset="1" stop-color="#7A6EF0"/></linearGradient></defs><path fill="url(#lg)" d="M3 5h35l-6.5 9.5H3z"/><path fill="url(#lg)" d="M4.5 16.5h11.5L9.5 38H8z"/></svg><span class="w">unnel</span><span class="p">Prime</span></a>
+    <a href="#accueil" class="logo" aria-label="Funnel Prime, accueil"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A98BFF"/><stop offset="1" stop-color="#6A3BF0"/></linearGradient></defs><path fill="url(#lg)" d="M3 5h35l-6.5 9.5H3z"/><path fill="url(#lg)" d="M4.5 16.5h11.5L9.5 38H8z"/></svg><span class="w">unnel</span><span class="p">Prime</span></a>
     <div class="links" id="links">
       <span class="ind" id="ind" aria-hidden="true"></span>
       <a href="#accueil">Accueil</a>
@@ -262,7 +262,7 @@
   <div class="wrap split">
     <div class="about-img rv">
       <img src="https://d1yei2z3i6k35z.cloudfront.net/12037771/6a9a18e452ac83.16836465_Photo-portfolio.png" alt="Rodrigue, fondateur de Funnel-Prime" loading="lazy">
-      <span class="chip"><b></b>Disponible ce mois-ci</span>
+      <span class="chip"><b aria-hidden="true"></b>Disponible dès maintenant</span>
     </div>
     <div class="rv" style="--d:.1s">
       <h2>Moi, c'est <em>Rodrigue.</em></h2>
@@ -343,11 +343,20 @@
 </main>
 
 <!-- ===================== FOOTER ===================== -->
-<footer>
-  <div class="wrap">
+<footer class="foot">
+  <div class="fcard">
+    <div class="ftop">
+      <div>
+        <h2>Prêt à lancer un tunnel <em>qui vend pour vous ?</em></h2>
+      </div>
+      <div class="ftop-cta">
+        <a href="#devis" class="btn">Demander un devis →</a>
+        <a href="#" data-link="whatsapp" target="_blank" rel="noopener" class="btn ghost">Écrire sur WhatsApp</a>
+      </div>
+    </div>
     <div class="fcols">
       <div class="about">
-        <a href="#accueil" class="logo" aria-label="Funnel Prime, accueil"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8B0FF"/><stop offset="1" stop-color="#7A6EF0"/></linearGradient></defs><path fill="url(#lg2)" d="M3 5h35l-6.5 9.5H3z"/><path fill="url(#lg2)" d="M4.5 16.5h11.5L9.5 38H8z"/></svg><span class="w">unnel</span><span class="p">Prime</span></a>
+        <a href="#accueil" class="logo" aria-label="Funnel Prime, accueil"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A98BFF"/><stop offset="1" stop-color="#6A3BF0"/></linearGradient></defs><path fill="url(#lg2)" d="M3 5h35l-6.5 9.5H3z"/><path fill="url(#lg2)" d="M4.5 16.5h11.5L9.5 38H8z"/></svg><span class="w">unnel</span><span class="p">Prime</span></a>
         <p>Tunnels de vente premium sur Systeme.io, pensés pour transformer vos visiteurs en clients.</p>
         <div class="socials">
           <a href="#" data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
@@ -359,9 +368,10 @@
       <div><h4>Services</h4><ul><li><a href="#offres">Page de capture</a></li><li><a href="#offres">Page de vente</a></li><li><a href="#offres">Tunnel complet</a></li><li><a href="#offres">Webinaire &amp; VSL</a></li><li><a href="#refonte">Refonte de page</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#" data-link="whatsapp" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li><li><a href="#" data-link="messenger" target="_blank" rel="noopener">Écrire sur Messenger</a></li><li><a href="#devis">Demander un devis</a></li></ul></div>
     </div>
+    <div class="fbig" aria-hidden="true">Funnel Prime</div>
     <div class="legal">
-      <p>Ce site ne fait pas partie du site Web de Facebook ou de Meta Inc. Il n'est en aucun cas approuvé par Facebook. Facebook est une marque déposée de Meta Inc.</p>
       <span>© <span id="year">2026</span> Funnel-Prime · Tous droits réservés</span>
+      <p>Ce site ne fait pas partie du site Web de Facebook ou de Meta Inc. Il n'est en aucun cas approuvé par Facebook. Facebook est une marque déposée de Meta Inc.</p>
     </div>
   </div>
 </footer>
