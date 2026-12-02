@@ -489,3 +489,43 @@ h1,h2{letter-spacing:-.025em}
   .nav,.site-header.scrolled .nav{display:flex;justify-content:space-between;padding:6px 2px}
   .theme,.burger{width:46px;height:46px}
 }
+
+/* =====================================================================
+   NAV « liquid glass » : pilules translucides, flou + saturation, reflet sur le bord
+   ===================================================================== */
+.site-header{--glass:rgba(255,255,255,.10);--glass-b:rgba(255,255,255,.22);--glass-ink:#fff}
+[data-eff="light"] .site-header.scrolled{--glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.85);--glass-ink:#1E1733}
+.links,.theme,.burger,.nav-r>.btn{
+  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  border:1px solid var(--glass-b);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06)}
+.theme,.burger{background:var(--glass);color:var(--glass-ink)}
+.theme:hover,.burger:hover{background:rgba(255,255,255,.2)}
+.nav-r>.btn{background:rgba(153,142,255,.55);color:#fff;border-color:rgba(200,192,255,.55)}
+.nav-r>.btn:hover{background:rgba(153,142,255,.75)}
+@media(min-width:901px){
+  .links{background:var(--glass);color:var(--glass-ink)}
+  .links a{color:var(--glass-ink);opacity:.82}
+  .links a.active,.links a:not(.active):not(.btn):hover{color:var(--glass-ink);opacity:1}
+}
+
+/* Nav plus compacte ; bouton thème volontairement plus petit que les autres */
+.nav-r>.btn{height:44px;padding:0 22px;font-size:14px}
+.burger{width:44px;height:44px}
+.theme{width:38px;height:38px}
+.theme svg{width:16px;height:16px}
+@media(min-width:901px){
+  .links{padding:4px 6px;font-size:14px}
+  .links a{padding:10px 16px}
+  .links a:not(.btn)::after{left:16px;right:16px;bottom:6px}
+  .ind::after{left:16px;right:16px;bottom:5px;height:2px}
+}
+@media(max-width:900px){.theme{width:36px;height:36px}.burger{width:42px;height:42px}}
+
+/* Pastille « Disponible dès maintenant » en haut du hero : photo + point vert « en ligne » qui clignote */
+.avail{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;background:#fff;color:#2B2640;font:600 14px/1 "General Sans",Inter,sans-serif;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.avail .av{position:relative;width:30px;height:30px;flex:none}
+.avail img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top}
+.avail .av b{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22C55E;border:2px solid #fff;animation:online 1.6s ease-in-out infinite}
+@keyframes online{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.7);opacity:1}50%{box-shadow:0 0 0 5px rgba(34,197,94,0);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.avail .av b{animation:none}}
