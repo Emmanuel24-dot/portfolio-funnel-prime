@@ -484,3 +484,8 @@ h1,h2{letter-spacing:-.025em}
   .links a:not(.btn)::after{left:20px;right:20px;bottom:8px}
   .ind::after{left:20px;right:20px;bottom:7px}
 }
+/* mobile : logo à gauche, boutons collés à droite (le menu déroulant sort de la grille) */
+@media(max-width:900px){
+  .nav,.site-header.scrolled .nav{display:flex;justify-content:space-between;padding:6px 2px}
+  .theme,.burger{width:46px;height:46px}
+}
