@@ -181,7 +181,7 @@ if (vids && CONFIG.videos.length) {
   add('https://fast.wistia.com/player.js');
   vids.innerHTML = CONFIG.videos.map(v => {
     add(`https://fast.wistia.com/embed/${v.id}.js`);
-    return `<div class="vid card-ui"><wistia-player media-id="${v.id}" aspect="${v.aspect}" player-color="7A6EF0"></wistia-player></div>`;
+    return `<div class="vid card-ui"><wistia-player media-id="${v.id}" aspect="${v.aspect}" player-color="8052FF"></wistia-player></div>`;
   }).join('');
 }
 
@@ -304,7 +304,7 @@ syncTheme();
     vec2 w=vec2(fbm(uv+3.5*q+vec2(1.7,9.2)+T*1.3),fbm(uv+3.5*q+vec2(8.3,2.8)-T));
     float f=fbm(uv+3.*w);
     // palette violette : nuit, indigo, violet de marque, lilas
-    vec3 dark=vec3(.067,.063,.086), deep=vec3(.20,.14,.48), brand=vec3(.60,.557,1.), lilac=vec3(.84,.78,1.);
+    vec3 dark=vec3(.067,.063,.086), deep=vec3(.20,.11,.52), brand=vec3(.502,.322,1.), lilac=vec3(.78,.68,1.);
     vec3 c=mix(deep,brand,smoothstep(.35,.75,f));
     c=mix(c,lilac,smoothstep(.62,.98,w.x*q.y*2.2)*.6);
     c+=.05*sin(vec3(0.,1.,2.)+f*8.+T*4.);            // reflets irisés discrets
