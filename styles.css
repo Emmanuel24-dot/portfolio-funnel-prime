@@ -624,5 +624,12 @@ h2{letter-spacing:-.03em}
 /* carré des logos : légèrement incliné */
 .rot{transform:rotate(12deg)}
 .rot svg{transform:rotate(-12deg)}
-/* titre du hero en Sofia Sans, non gras */
-h1{font-family:"Sofia Sans",Inter,ui-sans-serif,system-ui,sans-serif;font-weight:400;letter-spacing:-.02em}
+/* titre du hero en Figtree */
+h1{font-family:Figtree,Inter,ui-sans-serif,system-ui,sans-serif;font-weight:400;letter-spacing:-.02em}
+/* tous les titres en Figtree */
+h1,h2,h3,h4,.nsteps b,.ba-item figcaption b,.faq summary,.fbig,.price b,.mini b,.stat b,.nsteps .num{font-family:Figtree,Inter,ui-sans-serif,system-ui,sans-serif}
+h2,h3,h4{font-weight:400;letter-spacing:-.015em}
+/* titres en Figtree (proche de Sofia Pro), graisse moyenne comme Hims & Hers */
+h1,h2,h3,h4,.faq summary,.nsteps b,.ba-item figcaption b,.fbig{font-weight:500}
+h1{letter-spacing:-.03em}
+h2,h3,h4{letter-spacing:-.02em}
