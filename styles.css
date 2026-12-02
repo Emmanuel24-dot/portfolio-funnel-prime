@@ -529,3 +529,23 @@ h1,h2{letter-spacing:-.025em}
 .avail .av b{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22C55E;border:2px solid #fff;animation:online 1.6s ease-in-out infinite}
 @keyframes online{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.7);opacity:1}50%{box-shadow:0 0 0 5px rgba(34,197,94,0);opacity:.55}}
 @media(prefers-reduced-motion:reduce){.avail .av b{animation:none}}
+/* pastille transparente (verre léger) + version réduite sur mobile */
+.avail{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.avail .av b{border-color:#111016}
+@media(max-width:700px){
+  .avail{display:inline-flex;gap:8px;padding:4px 12px 4px 4px;font-size:12px}
+  .avail .av{width:24px;height:24px}
+  .avail .av b{width:8px;height:8px}
+  .avail+h1{margin-top:18px}
+}
+/* au défilement : seules les pilules en verre deviennent plus floues et plus opaques (le texte ne passe plus à travers) */
+.links,.theme,.burger,.nav-r>.btn{transition:background-color .4s,backdrop-filter .4s,border-color .4s}
+/* verre sombre et flou, jamais blanc (même en thème clair) */
+.site-header.scrolled,[data-eff="light"] .site-header.scrolled{--glass:rgba(18,17,24,.55);--glass-b:rgba(255,255,255,.18);--glass-ink:#fff}
+.site-header.scrolled .links,.site-header.scrolled .theme,.site-header.scrolled .burger,.site-header.scrolled .nav-r>.btn{-webkit-backdrop-filter:blur(70px) saturate(1.6);backdrop-filter:blur(70px) saturate(1.6)}
+.site-header.scrolled .nav-r>.btn{background:rgba(153,142,255,.6)}
+/* photo de la pastille : vrai cercle, recadré sur le visage (la photo d'origine a des marges transparentes) */
+.avail .ph{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#6E655C;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.avail .ph img{width:100%;height:100%;object-fit:cover;border-radius:0;transform:scale(1.65);transform-origin:45% 10%}
+/* l'animation d'entrée (filtre + opacité) empêchait le flou du verre de voir la page derrière : retirée */
+.site-header.scrolled .nav{animation:none}
