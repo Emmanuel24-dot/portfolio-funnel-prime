@@ -580,3 +580,13 @@ footer.foot{padding:0 10px 10px}
 /* bouton « Demandez un devis » du menu : plein, sans effet verre */
 .nav-r>.btn,.site-header.scrolled .nav-r>.btn{background:var(--brand);color:#fff;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .nav-r>.btn:hover,.site-header.scrolled .nav-r>.btn:hover{background:var(--brand-d);color:#fff}
+/* footer sans second appel à l'action */
+.fcard{padding-top:56px}
+.fcard .fcols{padding-top:0}
+
+/* Titres en General Sans non gras (comme l'exemple) : graisse moyenne, lettres resserrées */
+h1,h2,h3,h4{font-weight:500}
+h1{letter-spacing:-.035em}
+h2{letter-spacing:-.03em}
+.nsteps b,.ba-item figcaption b,.pbc h3,.offer h3,.proj .body h3{font-weight:500}
+.fbig{font-weight:500}
