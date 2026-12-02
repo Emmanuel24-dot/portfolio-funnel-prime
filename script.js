@@ -19,7 +19,7 @@ const CONFIG = {
     { title: 'Femme Entrepreneur',       type: 'Landing page',        ctx: 'Masterclass',             img: '6b0d82d6b2a3f8.30527710_Isis-BUSINESS.png',         url: 'https://www.funnel-prime.com/27b18402-cbf1684d' },
     { title: 'Le Petit Produit Digital', type: 'Page de vente',       ctx: 'Produit digital',         img: '6aec927178d178.15505848_Loure-Business.png',        url: 'https://tanguyifambi07.systeme.io/d2212c22' },
     { title: 'Les Pépites',              type: 'Page de vente',       ctx: 'Coaching collectif',      img: '6aec925c6b8ce0.71023756_Porcher-Business.png',      url: 'https://www.funnel-prime.com/27b18402-0bd5bcfd-064fddb8' },
-    // Galerie (captures sans nom sur le site d'origine) — À COMPLÉTER : noms et types si Rodrigue les donne
+    // Galerie (captures sans nom sur le site d'origine) - À COMPLÉTER : noms et types si Rodrigue les donne
     { title: 'DAD Cashflow',   type: 'Page de formation', ctx: 'Formation de Christopher Seguy', img: '6a163bf1cdfd34.58003663_DAD-CFT.png', url: '' },
     { title: 'Réalisation 08', type: 'Page Systeme.io', ctx: '', img: '6b0d83d1998fe5.91730650_Laraaa.png', url: '' },
     { title: 'Réalisation 09', type: 'Page Systeme.io', ctx: '', img: '6b0d845bbb23a9.54259141_Class-EUpho.png', url: '' },
@@ -299,24 +299,28 @@ syncTheme();
     return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
   float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
   void main(){
-    vec2 uv=gl_FragCoord.xy/r.y*.85;float T=t*.03;
-    vec2 q=vec2(fbm(uv+vec2(0.,T)),fbm(uv+vec2(5.2,1.3)-T));
-    vec2 w=vec2(fbm(uv+3.5*q+vec2(1.7,9.2)+T*1.3),fbm(uv+3.5*q+vec2(8.3,2.8)-T));
-    float f=fbm(uv+3.*w);
-    // palette violette : nuit, indigo, violet de marque, lilas
-    vec3 dark=vec3(.067,.063,.086), deep=vec3(.20,.11,.52), brand=vec3(.502,.322,1.), lilac=vec3(.78,.68,1.);
-    vec3 c=mix(deep,brand,smoothstep(.35,.75,f));
-    c=mix(c,lilac,smoothstep(.62,.98,w.x*q.y*2.2)*.6);
-    c+=.05*sin(vec3(0.,1.,2.)+f*8.+T*4.);            // reflets irisés discrets
-    // une seule masse, regroupée à droite, qui s'étale doucement puis dérive lentement d'un bloc
-    float g=smoothstep(0.,16.,t-20.);
+    // « Liquid abstract » : un liquide sombre traversé de fines veines lumineuses (caustiques), concentré à droite
+    vec2 uv=gl_FragCoord.xy/r.y*1.15;float T=t*.035;
+    vec2 q=vec2(fbm(uv+vec2(0.,T)),fbm(uv+vec2(5.2,1.3)-T*.8));
+    vec2 w=vec2(fbm(uv+2.6*q+vec2(1.7,9.2)+T*1.2),fbm(uv+2.6*q+vec2(8.3,2.8)-T));
+    float f=fbm(uv+2.4*w+T*.3);
+    float f2=fbm(uv*1.7+3.1*q-vec2(T*.6,0.));
+    // veines : lignes de niveau très fines du liquide, avec un halo qui s'éteint vite
+    float v1=.012/(abs(f-.5)+.006);
+    float v2=.008/(abs(f2-.52)+.006);
+    float veins=clamp(v1*.9+v2*.55,0.,4.);
+    // palette violette du site
+    vec3 dark=vec3(.067,.063,.086), deep=vec3(.16,.06,.42), brand=vec3(.502,.322,1.), hot=vec3(.86,.78,1.);
+    vec3 body=mix(dark,deep,smoothstep(.3,.8,f))+brand*.35*smoothstep(.45,.9,w.x);  // nappe de fond
+    vec3 c=body+brand*veins*.42+hot*pow(max(veins-1.,0.),1.5)*.45;                  // veines + coeur blanc
+    // masse à droite qui s'étale au chargement puis dérive lentement
+    float g=smoothstep(0.,14.,t-20.);
     vec2 a=gl_FragCoord.xy/r.y, R=vec2(r.x/r.y,1.);
-    vec2 c1=R*vec2(.86+.05*sin(T*1.6),.55+.12*sin(T*1.1));
-    float edge=(f-.5)*.55+(w.y-.5)*.3;                 // bords irréguliers, comme une encre qui s'étale
-    float rad=mix(.05,.85,g)*(1.+.05*sin(T*3.));
-    vec2 d=(a-c1)*vec2(1.,.8);                         // légèrement étirée en hauteur
-    float m=smoothstep(rad,rad*.12,length(d)+edge)*smoothstep(.2,.7,f*1.1+length(w)*.25);
-    gl_FragColor=vec4(mix(dark,c,m*.8),1.);
+    vec2 c1=R*vec2(.78+.05*sin(T*1.4),.5+.1*sin(T*1.1));
+    float rad=mix(.08,1.05,g);
+    float m=smoothstep(rad,rad*.1,length((a-c1)*vec2(.85,1.))+(f-.5)*.5);
+    m*=smoothstep(.05,.55,a.x/R.x);                    // le côté gauche reste noir
+    gl_FragColor=vec4(mix(dark,c,m),1.);
   }`;
   const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
   const pr = gl.createProgram();
