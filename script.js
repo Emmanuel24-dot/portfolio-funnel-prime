@@ -269,7 +269,7 @@ syncTheme();
 
 /* ---------- Logos qui défilent un à un dans le titre ---------- */
 (() => {
-  const items = [...document.querySelectorAll('#rot i')];
+  const items = [...document.querySelectorAll('#rot .pair')];
   if (items.length < 2 || reduce) return;
   let i = 0;
   setInterval(() => {

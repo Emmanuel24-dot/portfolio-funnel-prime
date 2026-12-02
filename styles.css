@@ -633,3 +633,36 @@ h2,h3,h4{font-weight:400;letter-spacing:-.015em}
 h1,h2,h3,h4,.faq summary,.nsteps b,.ba-item figcaption b,.fbig{font-weight:500}
 h1{letter-spacing:-.03em}
 h2,h3,h4{letter-spacing:-.02em}
+
+/* =====================================================================
+   Logos du titre : affichés deux par deux (le second légèrement derrière),
+   paires : Systeme.io + ClickFunnels → Figma + Photoshop → Claude + GoHighLevel
+   ===================================================================== */
+.rot{display:inline-grid;width:1.5em;height:.95em;vertical-align:-.12em;margin:0 .14em;transform:none;background:none!important;border:0;box-shadow:none;overflow:visible;border-radius:0}
+.rot .pair{grid-area:1/1;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(60%) scale(.7);filter:blur(4px);
+  transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .45s,filter .45s}
+.rot .pair.on{opacity:1;transform:none;filter:none}
+.rot .pair.out{opacity:0;transform:translateY(-60%) scale(.7);filter:blur(4px)}
+.rot .pair i{display:grid;place-items:center;width:.82em;height:.82em;border-radius:.22em;background:#fff;transform:rotate(-12deg);box-shadow:0 6px 18px -6px rgba(0,0,0,.55);
+  opacity:1;filter:none;transition:none;grid-area:auto}
+.rot .pair i+i{margin-left:-.3em;background:#ECEBEF;transform:rotate(12deg);position:relative;z-index:-1}
+.rot .pair i:first-child{position:relative;z-index:1}
+.rot .pair svg{width:.5em;height:.5em;transform:none}
+.rot .pair i+i svg{transform:rotate(-12deg)}
+.rot .pair i:first-child svg{transform:rotate(12deg)}
+
+/* petite phrase sous le carrousel */
+.hero-tag{margin:6px auto 0;max-width:640px;color:rgba(255,255,255,.5);font-size:15px}
+
+/* « Disponible dès maintenant » : blanc 40 % moins opaque, bordure et fond plus discrets */
+.avail{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.036)}
+
+/* en haut de page (avant défilement) : les liens sans effet verre */
+.site-header:not(.scrolled) .links{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* boutons du hero : même forme que « Demandez un devis », un peu plus de rembourrage */
+.hero .cta .btn{height:50px;padding:0 30px;font-size:15px;font-weight:500}
+.rot{width:1.65em}
+.rot .pair i{width:.92em;height:.92em}
+.rot .pair svg{width:.56em;height:.56em}
+.hero-tag{margin-bottom:34px}
