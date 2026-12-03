@@ -884,3 +884,8 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 .proj .thumb{border:0;border-radius:0}
 .proj .body{margin-top:0;border:0;border-radius:0;background:none}
 .proj .thumb{border-radius:0 0 var(--r) var(--r)}
+/* Icône œil + lien « Commander » simplement souligné */
+.proj .over .btn.glass{display:inline-flex;align-items:center;gap:9px}
+.proj .over .btn.glass .eye{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.proj .body .order{background:none;padding:0;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.proj .body .order:hover{color:var(--brand)}

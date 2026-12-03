@@ -100,12 +100,12 @@ grid.innerHTML = P.map((p, i) => `
   <article class="proj rv${i >= CONFIG.featured ? ' more' : ''}" style="--d:${(i % 2) * .08}s">
     <div class="thumb">
       <img src="${src(p)}" alt="Aperçu : ${p.title}" loading="lazy">
-      <div class="over"><button class="btn glass" data-i="${i}">Prévisualiser la page</button></div>
+      <div class="over"><button class="btn glass" data-i="${i}"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Prévisualiser la page</button></div>
     </div>
     <div class="body">
       <div class="bt"><h3>${p.title}</h3><span class="tag">${p.type}</span></div>
       <p>${p.desc || 'Une page conçue et configurée sur Systeme.io.'}</p>
-      <a class="btn sm order" href="${wa(`Bonjour Rodrigue, j'aimerais un projet similaire à « ${p.title} ».`)}" target="_blank" rel="noopener">Commander un projet similaire →</a>
+      <a class="order" href="${wa(`Bonjour Rodrigue, j'aimerais un projet similaire à « ${p.title} ».`)}" target="_blank" rel="noopener">Commander un projet similaire →</a>
     </div>
   </article>`).join('');
 grid.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) openProject(+b.dataset.i); });
