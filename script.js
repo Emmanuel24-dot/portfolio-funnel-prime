@@ -13,14 +13,14 @@ const CONFIG = {
      Les 6 premiers (avec lien en ligne) apparaissent dans la grille, les autres via « Voir toutes ». */
   cdn: 'https://d1yei2z3i6k35z.cloudfront.net/12037771/',
   projects: [
-    { title: 'Femme Diamant',            type: 'Landing page',        ctx: 'Accompagnement',          img: '6aec915d88fba2.13284248_L%C3%A9muel-Business.png',  url: 'https://tanguyifambi07.systeme.io/560edf19' },
-    { title: 'Snaaak',                   type: 'Page de prise de RDV', ctx: 'Agent immobilier',       img: '6aec91fb260fe5.15171687_RADO-BUSINESS.png',         url: 'https://papitoguyb.systeme.io/4960ce9a-fbd2da57' },
-    { title: 'Fondation 10/20',          type: 'Page de vente',       ctx: 'Fondation 10/20',         img: '6b0d827fc131a6.34584485_Euphoriste-BUSINESS.png',   url: 'https://www.funnel-prime.com/e6a3077f-6ce7fed6' },
-    { title: 'Femme Entrepreneur',       type: 'Landing page',        ctx: 'Masterclass',             img: '6b0d82d6b2a3f8.30527710_Isis-BUSINESS.png',         url: 'https://www.funnel-prime.com/27b18402-cbf1684d' },
-    { title: 'Le Petit Produit Digital', type: 'Page de vente',       ctx: 'Produit digital',         img: '6aec927178d178.15505848_Loure-Business.png',        url: 'https://tanguyifambi07.systeme.io/d2212c22' },
-    { title: 'Les Pépites',              type: 'Page de vente',       ctx: 'Coaching collectif',      img: '6aec925c6b8ce0.71023756_Porcher-Business.png',      url: 'https://www.funnel-prime.com/27b18402-0bd5bcfd-064fddb8' },
+    { title: 'Femme Diamant', desc: 'Une page qui présente un accompagnement avec un univers féminin et affirmé.',            type: 'Landing page',        ctx: 'Accompagnement',          img: '6aec915d88fba2.13284248_L%C3%A9muel-Business.png',  url: 'https://tanguyifambi07.systeme.io/560edf19' },
+    { title: 'Snaaak', desc: 'Un parcours conçu pour aider les clients à prendre rendez-vous avec un agent immobilier.',                   type: 'Page de prise de RDV', ctx: 'Agent immobilier',       img: '6aec91fb260fe5.15171687_RADO-BUSINESS.png',         url: 'https://papitoguyb.systeme.io/4960ce9a-fbd2da57' },
+    { title: 'Fondation 10/20', desc: 'Une page de vente pour présenter clairement les actions de la Fondation 10/20.',          type: 'Page de vente',       ctx: 'Fondation 10/20',         img: '6b0d827fc131a6.34584485_Euphoriste-BUSINESS.png',   url: 'https://www.funnel-prime.com/e6a3077f-6ce7fed6' },
+    { title: 'Femme Entrepreneur', desc: 'Une page d’inscription qui met en avant une masterclass et son programme.',       type: 'Landing page',        ctx: 'Masterclass',             img: '6b0d82d6b2a3f8.30527710_Isis-BUSINESS.png',         url: 'https://www.funnel-prime.com/27b18402-cbf1684d' },
+    { title: 'Le Petit Produit Digital', desc: 'Une présentation simple pour expliquer le contenu du produit et faciliter sa commande.', type: 'Page de vente',       ctx: 'Produit digital',         img: '6aec927178d178.15505848_Loure-Business.png',        url: 'https://tanguyifambi07.systeme.io/d2212c22' },
+    { title: 'Les Pépites', desc: 'Une page de présentation dédiée à un programme de coaching en groupe.',              type: 'Page de vente',       ctx: 'Coaching collectif',      img: '6aec925c6b8ce0.71023756_Porcher-Business.png',      url: 'https://www.funnel-prime.com/27b18402-0bd5bcfd-064fddb8' },
     // Galerie (captures sans nom sur le site d'origine) - À COMPLÉTER : noms et types si Rodrigue les donne
-    { title: 'DAD Cashflow',   type: 'Page de formation', ctx: 'Formation de Christopher Seguy', img: '6a163bf1cdfd34.58003663_DAD-CFT.png', url: '' },
+    { title: 'DAD Cashflow', desc: 'La page de formation de Christopher Seguy, avec une image claire et premium.',   type: 'Page de formation', ctx: 'Formation de Christopher Seguy', img: '6a163bf1cdfd34.58003663_DAD-CFT.png', url: '' },
     { title: 'Réalisation 08', type: 'Page Systeme.io', ctx: '', img: '6b0d83d1998fe5.91730650_Laraaa.png', url: '' },
     { title: 'Réalisation 09', type: 'Page Systeme.io', ctx: '', img: '6b0d845bbb23a9.54259141_Class-EUpho.png', url: '' },
     { title: 'Réalisation 10', type: 'Page Systeme.io', ctx: '', img: '69ee0945c11121.22065738_Sans-titre-7-JYU.png', url: '' },
@@ -100,12 +100,13 @@ grid.innerHTML = P.map((p, i) => `
   <article class="proj rv${i >= CONFIG.featured ? ' more' : ''}" style="--d:${(i % 2) * .08}s">
     <div class="thumb">
       <img src="${src(p)}" alt="Aperçu : ${p.title}" loading="lazy">
-      <div class="over">
-        <button class="btn" data-i="${i}">Voir le projet</button>
-        <a class="btn light" href="${wa(`Bonjour Rodrigue, j'aimerais un projet similaire à « ${p.title} ».`)}" target="_blank" rel="noopener">Commander un projet similaire</a>
-      </div>
+      <div class="over"><button class="btn glass" data-i="${i}">Prévisualiser la page</button></div>
     </div>
-    <div class="body"><h3>${p.title}</h3><span class="tag">${p.type}</span></div>
+    <div class="body">
+      <div class="bt"><h3>${p.title}</h3><span class="tag">${p.type}</span></div>
+      <p>${p.desc || 'Une page conçue et configurée sur Systeme.io.'}</p>
+      <a class="btn sm order" href="${wa(`Bonjour Rodrigue, j'aimerais un projet similaire à « ${p.title} ».`)}" target="_blank" rel="noopener">Commander un projet similaire →</a>
+    </div>
   </article>`).join('');
 grid.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) openProject(+b.dataset.i); });
 const showAll = document.getElementById('showAll');
@@ -373,8 +374,6 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
   if (!box) return;
   const steps = [...box.querySelectorAll('.sx-step')];
   const vis = [...box.querySelectorAll('.sx-v')];
-  const bar = document.getElementById('sxBar');
-  const list = box.querySelector('.sx-list');
   let cur = 0;
   const set = i => {
     if (i === cur) return;
@@ -385,12 +384,4 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.i); }),
     { rootMargin: '-45% 0px -45% 0px' });
   steps.forEach(s => io.observe(s));
-  const prog = () => {
-    const r = list.getBoundingClientRect(), mid = innerHeight / 2;
-    const f = Math.min(1, Math.max(0, (mid - r.top) / r.height));
-    bar.style.transform = `scaleX(${f})`;
-  };
-  addEventListener('scroll', prog, { passive: true });
-  addEventListener('resize', prog);
-  prog();
 })();
