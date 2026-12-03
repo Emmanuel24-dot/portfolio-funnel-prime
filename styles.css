@@ -1019,3 +1019,31 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 .orow .orow-d{background:none;padding:0}
 .orow .orow-d{color:#101016}
 :root[data-eff="dark"] .orow .orow-d{color:var(--ink)}
+.ba .lbl.r{background:rgba(128,82,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* ===== Refonte : « Après » en liquid glass + nouvelle image « Avant » ===== */
+.ba .lbl.r{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.38);
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px -8px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ba .before .old2{height:100%;overflow:hidden;background:#FDFDF8;color:#222;font-family:"Times New Roman",Times,serif;display:flex;flex-direction:column;gap:9px;padding:0 0 10px;filter:saturate(.8)}
+.old2 .o-nav{display:flex;align-items:center;gap:12px;padding:7px 12px;background:#C9C9C9;border-bottom:2px solid #999;font-size:11px;font-family:Arial,sans-serif}
+.old2 .o-nav b{margin-right:auto;color:#1a3a8a;font-size:13px}
+.old2 .o-nav span{color:#0000EE;text-decoration:underline}
+.old2 .o-t{padding:4px 14px 0;text-align:center;font-size:clamp(16px,2.1vw,22px);font-weight:700;color:#B22222;text-decoration:underline}
+.old2 .o-p{margin:0;padding:0 14px;font-size:11.5px;line-height:1.35;text-align:justify;color:#333}
+.old2 .o-im{margin:0 14px;flex:1;min-height:60px;border:1px dashed #aaa;background:#EDEDED;display:grid;place-items:center}
+.old2 .o-im span{font:11px Arial,sans-serif;color:#888}
+.old2 .o-im span::before{content:"🖼 ";filter:grayscale(1)}
+.old2 .o-a{align-self:center;color:#0000EE;text-decoration:underline;font-size:13px;cursor:default}
+.old2 .o-f{margin-top:auto;padding:6px 12px 0;border-top:1px solid #ccc;font:9.5px Arial,sans-serif;color:#777;text-align:center}
+.ba .before{padding:0;background:#FDFDF8}
+.ba .before .old2 .o-nav{padding:20px 14px 10px 92px}
+.ba .lbl.r{background:rgba(16,16,22,.3);border-color:rgba(255,255,255,.35)}
+/* « Avant » = la même page, abîmée (noir et blanc, floue, délavée) */
+.ba .before{background:#ddd}
+.ba .before img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1) blur(2.5px) contrast(.7) brightness(1.12);transform:scale(1.02)}
+/* étiquettes sans ombre ; « Avant » en verre comme « Après » */
+.ba .lbl{box-shadow:none!important;text-shadow:none!important}
+.ba .lbl.l{background:rgba(16,16,22,.3);color:#fff;border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
+/* « Avant » : retour au badge blanc d'origine */
+.ba .lbl.l{background:#fff;color:#333;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
