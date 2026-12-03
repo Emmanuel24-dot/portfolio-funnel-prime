@@ -889,3 +889,45 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 .proj .over .btn.glass .eye{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .proj .body .order{background:none;padding:0;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .proj .body .order:hover{color:var(--brand)}
+
+/* ===== Comparaison : texte sur le côté + tableau « seul / avec Funnel Prime » ===== */
+.cx{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:64px;align-items:start}
+.cx-side{position:sticky;top:calc(var(--navh) + 60px)}
+.cx-side h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:0 0 18px}
+.cx-side p{color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 26px}
+.cx-table{position:relative;display:grid;gap:0}
+/* colonne « Avec Funnel Prime » mise en avant par un fond violet continu */
+.cx-table::before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc((100% - 150px) / 2);border-radius:26px;
+  background:linear-gradient(170deg,var(--brand),#6A3BF0);box-shadow:0 30px 60px -30px rgba(128,82,255,.7);z-index:0}
+.cx-head,.cx-row{position:relative;z-index:1;display:grid;grid-template-columns:150px 1fr 1fr}
+.cx-head span{padding:24px 24px 14px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.cx-h-bad{color:var(--muted)}
+.cx-h-good{color:#fff}
+.cx-row{border-top:1px solid var(--line)}
+.cx-topic{display:flex;align-items:center;gap:10px;padding:22px 12px 22px 0;font-size:15px;color:var(--ink)}
+.cx-topic span{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.cx-topic svg{width:17px;height:17px;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cx-cell{display:flex;gap:12px;align-items:flex-start;padding:22px 24px}
+.cx-cell p{margin:0;font-size:15px;line-height:1.55}
+.cx-bad p{color:var(--muted);opacity:.85}
+.cx-good p{color:#fff}
+.cx-cell i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.cx-cell svg{width:12px;height:12px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cx-cell .no{background:rgba(255,107,138,.14)}.cx-cell .no svg{stroke:#E5486B}
+.cx-cell .ok{background:rgba(255,255,255,.22)}.cx-cell .ok svg{stroke:#fff}
+.cx-row:last-child .cx-cell{padding-bottom:28px}
+.cx-good{border-top:0}
+.cx-row .cx-good{box-shadow:0 -1px 0 rgba(255,255,255,.14)}
+@media(max-width:1000px){
+  .cx{grid-template-columns:1fr;gap:36px}
+  .cx-side{position:static}
+}
+@media(max-width:700px){
+  .cx-table::before{display:none}
+  .cx-head{display:none}
+  .cx-row{grid-template-columns:1fr;border-top:0;margin-bottom:16px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .cx-topic{padding:16px 18px 6px}
+  .cx-cell{padding:12px 18px}
+  .cx-good{background:linear-gradient(170deg,var(--brand),#6A3BF0);padding:16px 18px 18px}
+  .cx-row .cx-good{box-shadow:none}
+}
