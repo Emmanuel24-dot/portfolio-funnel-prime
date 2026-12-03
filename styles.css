@@ -113,7 +113,7 @@ h2{font-size:clamp(28px,4.2vw,52px);line-height:1.154;letter-spacing:-.03em;marg
 .hero{position:relative;text-align:center;padding:calc(var(--navh) + 60px) 20px 0;overflow:hidden;
   margin:10px 10px 0;border-radius:32px;isolation:isolate;
   background:#111016;
-  box-shadow:0 40px 80px -40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
   --ink:#F5F5F7;--muted:#B9B9C4;--line:rgba(255,255,255,.1);--card:rgba(255,255,255,.06);--bg:#111016;color:var(--ink)}
 /* Logos qui défilent un à un dans le titre (largeur fixe : le texte ne bouge pas) */
 .rot{display:inline-grid;width:.86em;height:.86em;vertical-align:.02em;margin:0 .2em;border-radius:.2em;transform:rotate(45deg);overflow:hidden;background:#fff!important;
@@ -666,3 +666,32 @@ h2,h3,h4{letter-spacing:-.02em}
 .rot .pair i{width:.92em;height:.92em}
 .rot .pair svg{width:.56em;height:.56em}
 .hero-tag{margin-bottom:34px}
+
+/* ===== Logos du titre : carrés fixes, seuls les logos défilent ===== */
+.rot{display:inline-flex;align-items:center;justify-content:center;width:1.65em;height:.95em}
+.rot .tile{display:grid;place-items:center;width:.92em;height:.92em;border-radius:.22em;background:#fff;transform:rotate(-12deg);overflow:hidden;
+  box-shadow:0 6px 18px -6px rgba(0,0,0,.55);position:relative;z-index:1;grid-area:auto;opacity:1;filter:none;transition:none}
+.rot .tile+.tile{margin-left:-.3em;background:#ECEBEF;transform:rotate(12deg);z-index:0}
+.rot .lg{grid-area:1/1;display:grid;place-items:center;opacity:0;transform:translateY(80%);filter:blur(3px);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s}
+.rot .lg.on{opacity:1;transform:none;filter:none}
+.rot .lg.out{opacity:0;transform:translateY(-80%);filter:blur(3px)}
+.rot .tile svg{width:.56em;height:.56em;display:block;transform:rotate(12deg)}
+.rot .tile+.tile svg{transform:rotate(-12deg)}
+
+/* ===== Sous-titre du hero : lignes équilibrées ===== */
+.hero .lead{max-width:700px;text-wrap:balance;line-height:1.6;margin-top:20px}
+/* Sous-titre : 3 lignes sur ordinateur, comme la maquette */
+.hero .lead{max-width:none;text-wrap:wrap}
+@media(max-width:900px){.hero .lead{max-width:600px;text-wrap:balance}.hero .lead br.dk{display:none}}
+.hero-tag{margin-bottom:60px}
+@media(max-width:700px){.hero-tag{margin-bottom:44px}}
+
+/* ===== Textes repris de la nouvelle version ===== */
+.about-points{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
+.about-points li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);line-height:1.55}
+.about-points li::before{content:"✓";flex:none;color:var(--brand);font-weight:700}
+.offers-note{max-width:720px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.offer .row{gap:14px}
+.offer .price b{white-space:nowrap}
+.offer .delay{text-align:right;line-height:1.35}

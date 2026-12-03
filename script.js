@@ -269,16 +269,21 @@ syncTheme();
 
 /* ---------- Logos qui défilent un à un dans le titre ---------- */
 (() => {
-  const items = [...document.querySelectorAll('#rot .pair')];
-  if (items.length < 2 || reduce) return;
+  // les deux carrés restent fixes : seuls les logos à l'intérieur défilent
+  const tiles = [...document.querySelectorAll('#rot .tile')].map(t => [...t.querySelectorAll('.lg')]);
+  const n = tiles.length ? tiles[0].length : 0;
+  if (n < 2 || reduce) return;
   let i = 0;
   setInterval(() => {
-    const prev = items[i];
-    i = (i + 1) % items.length;
-    prev.classList.replace('on', 'out');
-    items[i].classList.remove('out');
-    items[i].classList.add('on');
-    setTimeout(() => prev.classList.remove('out'), 650);
+    const p = i, j = (i + 1) % n;
+    tiles.forEach((lgs, k) => setTimeout(() => {
+      const prev = lgs[p];
+      prev.classList.replace('on', 'out');
+      lgs[j].classList.remove('out');
+      lgs[j].classList.add('on');
+      setTimeout(() => prev.classList.remove('out'), 650);
+    }, k * 120));
+    i = j;
   }, 1800);
 })();
 
