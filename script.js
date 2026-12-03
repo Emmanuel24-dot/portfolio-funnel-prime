@@ -366,3 +366,31 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
     (f.get('msg') ? `\n${f.get('msg')}` : '');
   window.open(wa(msg), '_blank', 'noopener');
 });
+
+/* ---------- Quatre étapes : l'illustration change au fil du scroll ---------- */
+(() => {
+  const box = document.getElementById('stepTabs');
+  if (!box) return;
+  const steps = [...box.querySelectorAll('.sx-step')];
+  const vis = [...box.querySelectorAll('.sx-v')];
+  const bar = document.getElementById('sxBar');
+  const list = box.querySelector('.sx-list');
+  let cur = 0;
+  const set = i => {
+    if (i === cur) return;
+    cur = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    vis.forEach((v, k) => { v.classList.toggle('on', k === i); v.classList.toggle('past', k < i); });
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.i); }),
+    { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(s => io.observe(s));
+  const prog = () => {
+    const r = list.getBoundingClientRect(), mid = innerHeight / 2;
+    const f = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+    bar.style.transform = `scaleX(${f})`;
+  };
+  addEventListener('scroll', prog, { passive: true });
+  addEventListener('resize', prog);
+  prog();
+})();
