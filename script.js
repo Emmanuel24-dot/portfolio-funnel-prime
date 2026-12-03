@@ -385,3 +385,58 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
     { rootMargin: '-45% 0px -45% 0px' });
   steps.forEach(s => io.observe(s));
 })();
+
+/* ---------- FAQ en discussion : on clique une question, Rodrigue « écrit » puis répond ---------- */
+(() => {
+  const faq = document.querySelector('#faq .faq');
+  if (!faq) return;
+  const qa = [...faq.querySelectorAll('details')].map(d => {
+    const s = d.querySelector('summary').cloneNode(true);
+    s.querySelector('span')?.remove();
+    return { q: s.textContent.trim(), a: d.querySelector('p').innerHTML };
+  });
+  const photo = 'https://d1yei2z3i6k35z.cloudfront.net/12037771/6a9a18e452ac83.16836465_Photo-portfolio.png';
+  const box = document.createElement('div');
+  box.className = 'chat rv';
+  box.innerHTML = `
+    <div class="chat-top">
+      <span class="chat-av"><img src="${photo}" alt=""><b></b></span>
+      <div><strong>Rodrigue · Funnel Prime</strong><small>En ligne · répond en quelques minutes</small></div>
+    </div>
+    <div class="chat-log" aria-live="polite"></div>`;
+  faq.replaceWith(box);
+  box.classList.add('in');
+  const log = box.querySelector('.chat-log');
+  const chips = document.createElement('div');
+  chips.className = 'chat-chips';
+  const bubble = (who, html) => {
+    const m = document.createElement('div');
+    m.className = 'msg ' + who;
+    m.innerHTML = who === 'me' ? `<span class="m-av"><img src="${photo}" alt=""></span><div class="m-b">${html}</div>` : `<div class="m-b">${html}</div>`;
+    log.insertBefore(m, chips.parentNode === log ? chips : null);
+    log.scrollTo({ top: log.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+    return m;
+  };
+  const scrollEnd = () => log.scrollTo({ top: log.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+  let busy = false;
+  const ask = (i, instant) => {
+    if (busy) return;
+    busy = true;
+    chips.querySelector(`[data-q="${i}"]`)?.remove();
+    chips.classList.add('wait');
+    bubble('you', qa[i].q);
+    const done = () => { bubble('me', qa[i].a); busy = false; chips.classList.remove('wait'); if (!chips.children.length) { chips.remove(); bubble('me', 'Une autre question ? Écrivez-moi directement sur WhatsApp ou Messenger 👋'); } scrollEnd(); };
+    if (instant || reduce) return done();
+    const t = bubble('me', '<span class="typing"><i></i><i></i><i></i></span>');
+    setTimeout(() => { t.remove(); done(); }, 900);
+  };
+  bubble('me', 'Bonjour 👋 Vous avez une question avant de vous lancer ? Choisissez-la ci-dessous, je vous réponds tout de suite.');
+  qa.forEach((x, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.q = i; b.textContent = x.q;
+    b.onclick = () => ask(i);
+    chips.appendChild(b);
+  });
+  log.appendChild(chips);
+  ask(0, true);
+})();

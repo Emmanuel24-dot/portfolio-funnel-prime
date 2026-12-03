@@ -1047,3 +1047,36 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 .ba .lbl.l{background:rgba(16,16,22,.3);color:#fff;border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
 /* « Avant » : retour au badge blanc d'origine */
 .ba .lbl.l{background:#fff;color:#333;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ===== FAQ en discussion ===== */
+.chat{max-width:780px;margin:0 auto;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 60px -40px rgba(40,20,100,.35)}
+.chat-top{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.chat-av{position:relative;flex:none;width:44px;height:44px}
+.chat-av img,.m-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:45% 12%;transform:scale(1.4);transform-origin:45% 10%}
+.chat-av{border-radius:50%;overflow:hidden}
+.chat-av b{position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#22C55E;border:2px solid var(--card)}
+.chat-top strong{display:block;font-size:15px;font-weight:500;color:var(--ink)}
+.chat-top small{font-size:12.5px;color:#22A355}
+.chat-log{display:flex;flex-direction:column;gap:12px;padding:22px 20px;height:420px;overflow-y:auto;scrollbar-width:thin}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:85%;animation:msgIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.msg.you{align-self:flex-end}
+.m-av{flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden}
+.m-b{padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.55}
+.msg.me .m-b{background:var(--bg);color:var(--ink);border-bottom-left-radius:6px}
+.msg.you .m-b{background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5;animation:typ 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typ{30%{opacity:1;transform:translateY(-3px)}}
+.chat-sugg{padding:14px 20px 20px;border-top:1px solid var(--line)}
+.chat-sugg small{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.chat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chat-chips button{border:1px solid rgba(128,82,255,.35);background:transparent;color:var(--brand);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;transition:background .25s,color .25s}
+.chat-chips button:hover{background:var(--brand);color:#fff}
+@media(max-width:700px){.chat-log{height:380px;padding:18px 14px}.msg{max-width:92%}.m-b{font-size:14.5px}.chat-sugg{padding:12px 14px 16px}}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}}
+/* questions proposées directement dans le fil de discussion */
+.chat-log .chat-chips{align-self:flex-end;justify-content:flex-end;max-width:90%;margin-top:4px;transition:opacity .3s}
+.chat-log .chat-chips.wait{opacity:.35;pointer-events:none}
+.chat-log{height:460px}
