@@ -132,7 +132,7 @@ const ring = stage.firstElementChild;
 ring.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProject(+c.dataset.i); });
 
 const cards = [...ring.children], N = cards.length, STEP = 360 / N;
-const SPEED = 9;                                       // degrés par seconde
+const SPEED = 4;                                       // degrés par seconde
 let RAD, PER, ang = 0, last = performance.now();
 function size() {
   const vw = stage.clientWidth, m = mobile();
@@ -311,13 +311,13 @@ syncTheme();
     float f=fbm(uv+2.4*w+T*.3);
     float f2=fbm(uv*1.7+3.1*q-vec2(T*.6,0.));
     // veines : lignes de niveau très fines du liquide, avec un halo qui s'éteint vite
-    float v1=.012/(abs(f-.5)+.006);
-    float v2=.008/(abs(f2-.52)+.006);
+    float v1=.008/(abs(f-.5)+.022);
+    float v2=.005/(abs(f2-.52)+.022);
     float veins=clamp(v1*.9+v2*.55,0.,4.);
     // palette violette du site
     vec3 dark=vec3(.067,.063,.086), deep=vec3(.16,.06,.42), brand=vec3(.502,.322,1.), hot=vec3(.86,.78,1.);
     vec3 body=mix(dark,deep,smoothstep(.3,.8,f))+brand*.35*smoothstep(.45,.9,w.x);  // nappe de fond
-    vec3 c=body+brand*veins*.42+hot*pow(max(veins-1.,0.),1.5)*.45;                  // veines + coeur blanc
+    vec3 c=body+brand*veins*.3+hot*pow(max(veins-.45,0.),2.)*.18;                  // veines + coeur blanc
     // masse à droite qui s'étale au chargement puis dérive lentement
     float g=smoothstep(0.,14.,t-20.);
     vec2 a=gl_FragCoord.xy/r.y, R=vec2(r.x/r.y,1.);
