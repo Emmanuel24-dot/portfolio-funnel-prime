@@ -853,3 +853,34 @@ h2,h3,h4{letter-spacing:-.02em}
   .sx-n{width:42px;height:42px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.sx-v,.sx-v .mk-float{transition:opacity .2s}}
+/* Étapes : listes et barre de progression plus discrètes */
+.sx-txt li{opacity:.7}
+.sx-prog{opacity:.45}
+/* Illustrations des étapes : fond blanc uni, sans pointillés */
+.sx-stage{background:transparent;border:0}
+:root[data-eff="dark"] .sx-stage{background:transparent}
+
+/* ===== Réalisations : bouton verre au survol, bas de carte sur fond arrondi ===== */
+.proj .over .btn.glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px -10px rgba(0,0,0,.4)}
+.proj .over .btn.glass:hover{background:rgba(255,255,255,.24)}
+.proj .over{background:rgba(17,16,22,.25);backdrop-filter:none;-webkit-backdrop-filter:none}
+.proj .body{margin-top:12px;padding:20px 22px 22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.proj .body .bt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%}
+.proj .body p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.proj .body .order{margin-top:6px}
+@media(hover:none){.proj .over{background:linear-gradient(transparent 55%,rgba(17,16,22,.55))}}
+
+/* ===== Tous les textes (hors titres) en Jost Light ===== */
+body,body :not(h1,h2,h3,h4,.fbig,.faq summary,:is(h1,h2,h3,h4,.fbig,.faq summary) *,svg,svg *){font-family:Jost,Inter,system-ui,sans-serif;font-weight:300}
+body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
+/* Jost Thin : texte gris plus foncé en thème clair pour rester lisible */
+:root:not([data-eff="dark"]){--muted:#3F3C52}
+.hero .lead{color:rgba(255,255,255,.82)}
+/* Réalisations : image et texte réunis dans une seule carte */
+.proj{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--r);overflow:hidden}
+.proj .thumb{border:0;border-radius:0}
+.proj .body{margin-top:0;border:0;border-radius:0;background:none}
+.proj .thumb{border-radius:0 0 var(--r) var(--r)}
