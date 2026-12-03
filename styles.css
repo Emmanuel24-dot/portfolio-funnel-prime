@@ -698,3 +698,16 @@ h2,h3,h4{letter-spacing:-.02em}
 /* Plus d'air entre le menu et la pastille « Disponible » */
 .hero{padding-top:calc(var(--navh) + 92px)}
 @media(max-width:700px){.hero{padding-top:calc(var(--navh) + 60px)}}
+/* Hero détaché des bords, contenu du reste de la page plus large */
+.hero{margin:24px 24px 0;border-radius:36px}
+@media(max-width:700px){.hero{margin:14px 14px 0;border-radius:28px}}
+:root{--max:1280px}
+@media(max-width:700px){.wrap{padding:0 14px}}
+/* Nav : plus d'espace en haut et en bas (tailles inchangées) */
+@media(min-width:901px){.nav,.site-header.scrolled .nav{padding:18px 4px}}
+@media(max-width:900px){.nav,.site-header.scrolled .nav{padding:12px 2px}}
+/* Au scroll : logo et boutons se rapprochent du menu central */
+@media(min-width:901px){
+  .nav{transition:max-width .6s cubic-bezier(.2,.8,.2,1),padding .4s}
+  .site-header.scrolled .nav{max-width:1000px}
+}
