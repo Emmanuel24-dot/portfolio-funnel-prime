@@ -711,3 +711,6 @@ h2,h3,h4{letter-spacing:-.02em}
   .nav{transition:max-width .6s cubic-bezier(.2,.8,.2,1),padding .4s}
   .site-header.scrolled .nav{max-width:1000px}
 }
+/* « Échangeons sur votre projet » : violet -> noir au survol */
+.btn.talk{transition:background-color .3s,color .3s,transform .3s,box-shadow .3s}
+.btn.talk:hover{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1px rgba(128,82,255,.25)}
