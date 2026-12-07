@@ -182,7 +182,7 @@ if (vids && CONFIG.videos.length) {
   add('https://fast.wistia.com/player.js');
   vids.innerHTML = CONFIG.videos.map(v => {
     add(`https://fast.wistia.com/embed/${v.id}.js`);
-    return `<div class="vid card-ui"><wistia-player media-id="${v.id}" aspect="${v.aspect}" player-color="8052FF"></wistia-player></div>`;
+    return `<div class="phone"><span class="island" aria-hidden="true"></span><div class="screen"><wistia-player media-id="${v.id}" aspect="${v.aspect}" player-color="8052FF"></wistia-player></div></div>`;
   }).join('');
 }
 
