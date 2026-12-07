@@ -182,7 +182,10 @@ if (vids && CONFIG.videos.length) {
   add('https://fast.wistia.com/player.js');
   vids.innerHTML = CONFIG.videos.map(v => {
     add(`https://fast.wistia.com/embed/${v.id}.js`);
-    return `<div class="phone"><span class="island" aria-hidden="true"></span><div class="screen"><wistia-player media-id="${v.id}" aspect="${v.aspect}" player-color="8052FF"></wistia-player></div></div>`;
+    return `<div class="phone"><span class="btns" aria-hidden="true"></span><div class="bezel"><div class="screen">
+      <div class="sbar" aria-hidden="true"><span>9:41</span><span class="si"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z"/></svg><span class="bat"><i></i></span></span></div>
+      <span class="island" aria-hidden="true"><i></i></span>
+      <wistia-player media-id="${v.id}" aspect="${v.aspect}" player-color="8052FF"></wistia-player></div></div></div>`;
   }).join('');
 }
 
@@ -357,7 +360,7 @@ links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMe
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 /* ---------- Formulaire de devis → WhatsApp ---------- */
-document.getElementById('quoteForm').addEventListener('submit', e => {
+document.getElementById('quoteForm')?.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const msg = `Bonjour Rodrigue, je souhaite un devis.\n\n` +
@@ -440,19 +443,17 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
   ask(0, true);
 })();
 
-/* ---------- Méthode : la ligne se remplit au fil du scroll et allume chaque étape ---------- */
+/* ---------- Méthode : frise verticale, la ligne se remplit au scroll et allume chaque étape ---------- */
 (() => {
-  const bar = document.getElementById('progress');
-  if (!bar) return;
-  const steps = [...document.querySelectorAll('#methode .step')];
-  const dots = [...bar.querySelectorAll('b')];
-  const fill = bar.querySelector('i');
-  const zone = bar.parentElement.querySelector('.steps') || bar;
+  const tl = document.getElementById('timeline');
+  if (!tl) return;
+  const fill = document.getElementById('tlFill');
+  const items = [...tl.querySelectorAll('.tl-i')];
   const upd = () => {
-    const r = zone.getBoundingClientRect(), vh = innerHeight;
-    const f = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
-    fill.style.transform = `scaleX(${f})`;
-    steps.forEach((s, i) => { const on = f >= i / steps.length + .02; s.classList.toggle('lit', on); dots[i]?.classList.toggle('on', on); });
+    const r = tl.getBoundingClientRect(), mark = innerHeight * .6;
+    const f = Math.min(1, Math.max(0, (mark - r.top) / r.height));
+    fill.style.transform = `scaleY(${f})`;
+    items.forEach(it => { const d = it.querySelector('.tl-dot').getBoundingClientRect(); it.classList.toggle('lit', d.top + d.height / 2 <= mark); });
   };
   addEventListener('scroll', upd, { passive: true });
   addEventListener('resize', upd);

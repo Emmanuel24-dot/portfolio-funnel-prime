@@ -1246,3 +1246,88 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 @media(max-width:560px){.about-feat{grid-template-columns:1fr;gap:12px}.about-feat li{flex-direction:row;align-items:center}}
 .about-img img{transform:scale(1.1);transform-origin:32% 30%}
 .about-img .chip{background:rgba(16,16,22,.28)}
+
+/* ===== iPhone réaliste : cadre titane, bordure noire, Dynamic Island, barre d'état, boutons latéraux ===== */
+.phone{width:min(240px,40vw);padding:3.5px;border-radius:50px;
+  background:linear-gradient(135deg,#f4f4f6 0%,#b9b9c0 18%,#eeeef1 34%,#8f8f97 52%,#e2e2e6 70%,#a3a3aa 86%,#f2f2f4 100%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 2px rgba(255,255,255,.4) inset,0 50px 80px -30px rgba(10,5,40,.55),0 18px 30px -18px rgba(0,0,0,.45)}
+.phone .bezel{padding:9px;border-radius:47px;background:#050506;box-shadow:inset 0 0 0 1.5px #1c1c20}
+.phone .screen{position:relative;border-radius:38px;overflow:hidden;background:#000}
+.phone .island{top:11px;width:84px;height:25px;margin-left:-42px;border-radius:20px;background:#000;display:flex;align-items:center;justify-content:flex-end;padding-right:10px}
+.phone .island i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a3f6b,#0b0c18 60%);box-shadow:0 0 0 1.5px #111}
+.phone .sbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:15px 22px 0 26px;
+  font:600 13px/1 -apple-system,"SF Pro Text",Inter,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none}
+.phone .sbar .si{display:flex;align-items:center;gap:5px}
+.phone .sbar svg{height:10px;width:auto;fill:#fff}
+.phone .sbar .bat{position:relative;width:22px;height:11px;border:1.3px solid rgba(255,255,255,.8);border-radius:3.5px;padding:1.3px}
+.phone .sbar .bat::after{content:"";position:absolute;right:-3.5px;top:3px;width:1.6px;height:4px;border-radius:0 1px 1px 0;background:rgba(255,255,255,.8)}
+.phone .sbar .bat i{display:block;height:100%;width:78%;border-radius:1.5px;background:#fff}
+/* boutons latéraux (action + volume à gauche, alimentation à droite) */
+.phone .btns{position:absolute;inset:0;pointer-events:none}
+.phone .btns::before{content:"";position:absolute;left:-3px;top:110px;width:3px;height:26px;border-radius:2px 0 0 2px;background:linear-gradient(90deg,#8d8d94,#d9d9de);
+  box-shadow:0 46px 0 0 #b4b4ba,0 46px 0 0 #b4b4ba,0 92px 0 0 #b4b4ba}
+.phone .btns::after{content:"";position:absolute;right:-3px;top:160px;width:3px;height:70px;border-radius:0 2px 2px 0;background:linear-gradient(270deg,#8d8d94,#d9d9de)}
+.phone .btns::before{height:22px}
+/* disposition décalée comme la maquette */
+.vwrap .videos{gap:34px;padding:50px 0 70px}
+.phone:first-child{margin-right:0;transform:rotate(-8deg) translateY(-26px)}
+.phone:last-child{margin-left:0;transform:rotate(-8deg) translateY(40px)}
+.phone:hover{transform:rotate(-8deg) translateY(-34px) scale(1.02)}
+.phone:last-child:hover{transform:rotate(-8deg) translateY(32px) scale(1.02)}
+@media(max-width:900px){
+  .phone{width:min(190px,42vw);border-radius:40px;padding:3px}
+  .phone .bezel{padding:7px;border-radius:37px}
+  .phone .screen{border-radius:30px}
+  .phone .island{top:8px;width:60px;height:18px;margin-left:-30px;padding-right:7px}
+  .phone .island i{width:7px;height:7px}
+  .phone .sbar{padding:11px 16px 0 19px;font-size:10.5px}
+  .phone .btns::before,.phone .btns::after{display:none}
+  .vwrap .videos{gap:18px}
+}
+
+/* ===== Méthode : titre à gauche (fixe), frise verticale à droite ===== */
+.mt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start}
+.mt-side{position:sticky;top:calc(var(--navh) + 60px)}
+.mt-side h2{margin:0 0 16px}
+.mt-side p{color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 26px;max-width:420px}
+.tl{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.tl-line{position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--line);border-radius:2px}
+.tl-line i{position:absolute;inset:0;display:block;background:linear-gradient(180deg,#B9A0FF,var(--brand));transform:scaleY(0);transform-origin:top;border-radius:2px;transition:transform .12s linear}
+.tl-i{position:relative;display:grid;grid-template-columns:48px 1fr;gap:22px;align-items:start}
+.tl-dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);color:var(--muted);transition:border-color .4s,color .4s,background .4s,box-shadow .4s}
+.tl-dot svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tl-c{padding:22px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line);opacity:.55;transform:translateX(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.tl-tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.tl-c h3{margin:0 0 8px;font-size:20px}
+.tl-c p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.tl-i.lit .tl-dot{border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 6px rgba(128,82,255,.1)}
+.tl-i.lit .tl-c{opacity:1;transform:none;border-color:rgba(128,82,255,.25)}
+.tl-i.lit .tl-tag{color:var(--brand)}
+@media(max-width:960px){.mt{grid-template-columns:1fr;gap:34px}.mt-side{position:static}}
+@media (prefers-reduced-motion:reduce){.tl-c{opacity:1;transform:none}}
+
+/* ===== Devis : formulaire retiré, 3 étapes en ligne ===== */
+.qsteps.qrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0}
+.qsteps.qrow li{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin:0}
+@media(max-width:860px){.qsteps.qrow{grid-template-columns:1fr}}
+
+/* ===== CTA final : violet #8052FF en dégradé uniquement derrière le texte ===== */
+.final{background:radial-gradient(ellipse 52% 62% at 50% 50%,#8052FF 0%,rgba(128,82,255,.85) 35%,rgba(128,82,255,.35) 62%,rgba(128,82,255,0) 82%);color:#fff}
+.final::before{display:none}
+.final .btn{color:#8052FF}
+/* CTA final : bloc sombre #111016 + halo violet #8052FF derrière le texte */
+.final{background:radial-gradient(ellipse 45% 55% at 50% 50%,rgba(128,82,255,.85) 0%,rgba(128,82,255,.45) 40%,rgba(128,82,255,.12) 70%,rgba(128,82,255,0) 85%),#111016;
+  border-radius:32px;margin:0 24px;color:#fff}
+.final p{color:rgba(255,255,255,.82)}
+@media(max-width:700px){.final{margin:0 14px;background:radial-gradient(ellipse 80% 55% at 50% 50%,rgba(128,82,255,.8),rgba(128,82,255,.3) 50%,rgba(128,82,255,0) 85%),#111016}}
+
+/* CTA final : bouton au modèle « Échangeons sur votre projet » */
+.final .btn.talk{background:var(--brand);color:#fff}
+.final .btn.talk:hover{background:#fff;color:var(--brand)}
+
+/* CTA final : plus d'arrière-plan, texte aux couleurs du site */
+.final,.final::before{background:none!important}
+.final{color:var(--ink,#111016);margin:0 24px}
+.final h2,:root:not([data-eff="dark"]) .final h2,.final :is(h1,h2,h3,h4){color:#111016!important}
+.final p{color:inherit;opacity:.75}
+:root[data-eff="dark"] .final,:root[data-eff="dark"] .final :is(h2,p){color:#fff!important}
