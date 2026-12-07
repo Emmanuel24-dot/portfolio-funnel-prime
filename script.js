@@ -165,15 +165,20 @@ addEventListener('resize', size);
 size();
 if (!reduce) requestAnimationFrame(loop);
 
-/* ---------- Témoignages (deux rangées défilantes) ---------- */
+/* ---------- Témoignages (colonnes défilantes) ---------- */
 const tmHTML = list => list.map(t => `
   <figure class="tm card-ui"><span class="stars" aria-hidden="true">★★★★★</span><p>« ${t.q} »</p>
   <figcaption class="who">${t.img ? `<img src="${CONFIG.cdn + t.img}" alt="" loading="lazy">` : `<i>${t.n.split(' ').map(s => s[0]).join('').slice(0, 2)}</i>`}<div><b>${t.n}</b><small>${t.r}</small></div></figcaption></figure>`).join('');
-const T = CONFIG.testimonials, half = Math.ceil(T.length / 2);
-[['tmA', T.slice(0, half)], ['tmB', T.slice(half)]].forEach(([id, list]) => {
+/* Trois colonnes verticales : gauche et droite montent, celle du milieu descend */
+const T = CONFIG.testimonials, cols = [[], [], []];
+T.forEach((t, i) => cols[i % 3].push(t));
+const tmCols = document.getElementById('tmCols');
+if (tmCols) tmCols.innerHTML = cols.map((list, k) => {
   const h = tmHTML(list);
-  document.getElementById(id).innerHTML = `<div class="tm-track">${h}${h}</div>`;
-});
+  return `<div class="tm-col${k === 1 ? ' down' : ''}"><div class="tm-vtrack" style="--dur:${38 + k * 4}s">${h}<div class="tm-dup" aria-hidden="true">${h}</div></div></div>`;
+}).join('');
+/* Sur mobile : une seule colonne avec tous les avis */
+if (tmCols) { const h = tmHTML(T); tmCols.insertAdjacentHTML('beforeend', `<div class="tm-col all"><div class="tm-vtrack" style="--dur:70s">${h}<div class="tm-dup" aria-hidden="true">${h}</div></div></div>`); }
 
 /* ---------- Témoignages vidéo (Wistia) ---------- */
 const vids = document.getElementById('videos');
