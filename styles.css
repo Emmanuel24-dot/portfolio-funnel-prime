@@ -1080,3 +1080,113 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 .chat-log .chat-chips{align-self:flex-end;justify-content:flex-end;max-width:90%;margin-top:4px;transition:opacity .3s}
 .chat-log .chat-chips.wait{opacity:.35;pointer-events:none}
 .chat-log{height:460px}
+
+/* ===== FAQ discussion, disposition type messagerie (questions à gauche, réponses noires à droite) ===== */
+.chat{max-width:none}
+.chat-top small{color:var(--muted)}
+.chat-dots{margin-left:auto;display:flex;gap:4px}
+.chat-dots i{width:5px;height:5px;border-radius:50%;background:var(--line);background:#D6D3E0}
+.chat-av b{display:none}
+.chat-log{height:520px;gap:14px}
+.msg.you{align-self:flex-start}
+.msg.me{align-self:flex-end}
+.msg.you .m-b{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:18px}
+.msg.me .m-b{background:#101016;color:#fff;border-radius:18px;border-bottom-right-radius:6px;font-weight:400}
+:root[data-eff="dark"] .msg.me .m-b{background:#000;border:1px solid rgba(255,255,255,.12)}
+.msg.me .typing i{background:#fff}
+.chat-log .chat-chips{flex-direction:column;align-items:flex-start;align-self:flex-start;max-width:85%;gap:10px;margin-top:2px}
+.chat-chips button{text-align:left;border:0;background:#EEEDF2;color:var(--ink);border-radius:18px;padding:11px 16px;font-size:14.5px;line-height:1.4}
+.chat-chips button:hover{background:#E2E0EA;color:var(--ink)}
+:root[data-eff="dark"] .chat-chips button{background:rgba(255,255,255,.08)}
+:root[data-eff="dark"] .chat-chips button:hover{background:rgba(255,255,255,.14)}
+/* FAQ : titre + texte à gauche, discussion à droite (plus étroite, comme la maquette) */
+@media(min-width:961px){
+  #faq .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+  #faq .head-split{display:block;position:sticky;top:calc(var(--navh) + 60px);margin:0}
+  #faq .head-split p{margin-top:18px;max-width:440px}
+}
+#faq .chat{max-width:620px;width:100%;margin-left:auto}
+.chat-log{height:auto;max-height:600px}
+.msg{max-width:88%}
+@media(max-width:960px){#faq .chat{margin:0 auto}}
+
+/* ===== Encoche entre le hero et la première section, avec bouton flèche ===== */
+.hero-next{position:relative;height:0;z-index:5}
+.notch{position:absolute;left:50%;top:-38px;width:84px;height:38px;transform:translateX(-50%);background:var(--bg);border-radius:42px 42px 0 0}
+.notch::before,.notch::after{content:"";position:absolute;bottom:0;width:18px;height:18px}
+.notch::before{left:-18px;background:radial-gradient(circle at 0 0,transparent 17.5px,var(--bg) 18px)}
+.notch::after{right:-18px;background:radial-gradient(circle at 100% 0,transparent 17.5px,var(--bg) 18px)}
+.notch-btn{position:absolute;left:50%;top:-24px;width:48px;height:48px;margin-left:-24px;border-radius:50%;display:grid;place-items:center;
+  background:#101016;color:var(--brand);box-shadow:0 10px 24px -10px rgba(16,16,22,.6);transition:transform .3s,background .3s}
+.notch-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:notchBob 2.2s ease-in-out infinite}
+.notch-btn:hover{transform:translateY(2px);background:#000}
+@keyframes notchBob{50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.notch-btn svg{animation:none}}
+
+/* Offres : délais en violet */
+.orow .orow-d{color:var(--brand)}
+:root[data-eff="dark"] .orow .orow-d{color:#A98BFF}
+.notch{top:-44px;width:66px;height:44px;border-radius:33px 33px 0 0}
+.notch::before,.notch::after{width:12px;height:12px}
+.notch::before{left:-12px;background:radial-gradient(circle at 0 0,transparent 11.5px,var(--bg) 12px)}
+.notch::after{right:-12px;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--bg) 12px)}
+.notch-btn{top:-40px;width:50px;height:50px;margin-left:-25px}
+
+/* ===== Boutons : rectangle aux coins arrondis (plus de pilule) ===== */
+.btn,.nav-r>.btn,.site-header.scrolled .nav-r>.btn,.hero .cta .btn,.proj .over .btn.glass{border-radius:14px}
+.btn.sm{border-radius:12px}
+
+/* ===== Titres : #111016 sur fond clair, blanc sur fond sombre (y compris les mots mis en avant) ===== */
+:is(h1,h2,h3,h4),:is(h1,h2,h3,h4) :is(em,span:not(.rot):not(.pair):not(.tile):not(.lg)){color:#111016!important;-webkit-text-fill-color:currentColor}
+:root[data-eff="dark"] :is(h1,h2,h3,h4),:root[data-eff="dark"] :is(h1,h2,h3,h4) :is(em,span:not(.rot):not(.pair):not(.tile):not(.lg)),
+:is(.hero,.fcard,.final,.lb-head) :is(h1,h2,h3,h4),:is(.hero,.fcard,.final,.lb-head) :is(h1,h2,h3,h4) :is(em,span:not(.rot):not(.pair):not(.tile):not(.lg)){color:#fff!important}
+/* titres dans les cartes noires (carte « Et vous doutez de tout », etc.) */
+.card-ui.dark :is(h3,h4){color:#fff!important}
+
+/* FAQ : titre et sous-titre côte à côte (comme les autres sections), discussion en dessous */
+@media(min-width:961px){
+  #faq .wrap{display:block}
+  #faq .head-split{display:grid;position:static;margin:0 0 32px}
+  #faq .head-split p{margin-top:0;max-width:520px}
+}
+#faq .chat{max-width:760px;margin:0 auto}
+/* questions à droite, réponses à gauche */
+.msg.you{align-self:flex-end}
+.msg.me{align-self:flex-start}
+.msg.you .m-b{border-bottom-right-radius:6px}
+.msg.me .m-b{border-radius:18px;border-bottom-left-radius:6px}
+.chat-log .chat-chips{align-self:flex-end;align-items:flex-end}
+.chat-chips button{text-align:right}
+
+/* ===== Méthode : icônes violettes plus petites + ligne animée au scroll ===== */
+.step .im{width:46px;height:46px;border-radius:14px;background:var(--brand-l);color:var(--brand);margin:14px 0}
+.step .im svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.progress{position:relative;height:2px;overflow:visible;margin:0 0 26px;background:var(--line)}
+.progress i{position:absolute;inset:0;width:100%!important;transform:scaleX(0);transform-origin:left;transition:transform .15s linear;
+  background:linear-gradient(90deg,#B9A0FF,var(--brand));box-shadow:0 0 12px rgba(128,82,255,.6)}
+.progress b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:border-color .4s,background .4s,transform .4s}
+.progress b:nth-of-type(1){left:calc(0 * ((100% - 54px) / 4 + 18px) + 29px)}
+.progress b:nth-of-type(2){left:calc(1 * ((100% - 54px) / 4 + 18px) + 29px)}
+.progress b:nth-of-type(3){left:calc(2 * ((100% - 54px) / 4 + 18px) + 29px)}
+.progress b:nth-of-type(4){left:calc(3 * ((100% - 54px) / 4 + 18px) + 29px)}
+.progress b.on{border-color:var(--brand);background:var(--brand);transform:scale(1.15);box-shadow:0 0 0 5px rgba(128,82,255,.18)}
+#methode .step{opacity:.45;transition:opacity .5s,transform .5s}
+#methode .step.lit{opacity:1}
+#methode .step.lit .im{background:var(--brand);color:#fff;transition:background .4s,color .4s}
+@media(max-width:960px){.progress b{display:none}#methode .step{opacity:1}}
+
+/* ===== « Échangeons sur votre projet » : flèche dans un carré, qui part et revient au survol ===== */
+.btn.talk{gap:14px;padding-right:9px}
+.hero .cta .btn.talk{padding-right:10px}
+.btn.talk .ar{position:relative;flex:none;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;transition:background .3s}
+.btn.talk .ar i{position:absolute;inset:0;display:grid;place-items:center;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.btn.talk .ar i+i{transform:translateX(-120%)}
+.btn.talk .ar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn.talk:hover .ar i:first-child{transform:translateX(120%)}
+.btn.talk:hover .ar i+i{transform:none}
+.btn.talk:hover .ar{background:rgba(128,82,255,.14)}
+/* Mode sombre : fond général #111016 (cartes en gris très sombre neutre) */
+:root[data-theme="dark"]{--bg:#111016;--bg2:#16151C;--card:#1A1921;--nav:rgba(17,16,22,.82)}
+:root[data-theme="dark"] body,:root[data-theme="dark"] .section.alt{background:#111016}
+/* « Voir mes réalisations » : l'état de survol est gardé en permanence */
+.hero .cta .btn.ghost{background:var(--card)}

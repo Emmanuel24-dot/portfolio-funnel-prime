@@ -401,7 +401,7 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
   box.innerHTML = `
     <div class="chat-top">
       <span class="chat-av"><img src="${photo}" alt=""><b></b></span>
-      <div><strong>Rodrigue · Funnel Prime</strong><small>En ligne · répond en quelques minutes</small></div>
+      <div><strong>Rodrigue</strong><small>Fondateur · Funnel Prime</small></div><span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
     <div class="chat-log" aria-live="polite"></div>`;
   faq.replaceWith(box);
@@ -430,7 +430,6 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
     const t = bubble('me', '<span class="typing"><i></i><i></i><i></i></span>');
     setTimeout(() => { t.remove(); done(); }, 900);
   };
-  bubble('me', 'Bonjour 👋 Vous avez une question avant de vous lancer ? Choisissez-la ci-dessous, je vous réponds tout de suite.');
   qa.forEach((x, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.q = i; b.textContent = x.q;
@@ -439,4 +438,23 @@ document.getElementById('quoteForm').addEventListener('submit', e => {
   });
   log.appendChild(chips);
   ask(0, true);
+})();
+
+/* ---------- Méthode : la ligne se remplit au fil du scroll et allume chaque étape ---------- */
+(() => {
+  const bar = document.getElementById('progress');
+  if (!bar) return;
+  const steps = [...document.querySelectorAll('#methode .step')];
+  const dots = [...bar.querySelectorAll('b')];
+  const fill = bar.querySelector('i');
+  const zone = bar.parentElement.querySelector('.steps') || bar;
+  const upd = () => {
+    const r = zone.getBoundingClientRect(), vh = innerHeight;
+    const f = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+    fill.style.transform = `scaleX(${f})`;
+    steps.forEach((s, i) => { const on = f >= i / steps.length + .02; s.classList.toggle('lit', on); dots[i]?.classList.toggle('on', on); });
+  };
+  addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  upd();
 })();
