@@ -1,4 +1,6 @@
-# Portfolio Funnel-Prime (Rodrigue IFAMBI)
+# Portfolio Funnel-Prime
+
+Conçu et développé par **Emmanuel** ([@Emmanuel24-dot](https://github.com/Emmanuel24-dot)).
 
 Refonte du portfolio https://www.funnel-prime.com/portfolio : site statique (HTML / CSS / JS, sans framework).
 
