@@ -1342,3 +1342,22 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 .final .btn{margin-top:22px}
 @media(max-width:948px){.final{margin:0 24px!important}}
 @media(max-width:700px){.final{padding:40px 18px}}
+
+/* Méthode : colonne gauche (chip + titre) et cartes blanches empilées à droite */
+.mt-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(17,16,22,.05);font-size:14px;color:#101016;margin-bottom:24px}
+.mt-chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mcards{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.mc{display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:start;padding:26px 28px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(17,16,22,.06);transition:transform .35s,box-shadow .35s}
+.mc:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(17,16,22,.09)}
+.mc-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);box-shadow:0 3px 10px rgba(17,16,22,.05);color:#101016}
+.mc-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mc h3{margin:2px 0 6px;font-size:19px;line-height:1.35;color:#101016}
+.mc p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+:root[data-eff="dark"] :is(.mc,.mc-ic,.mt-chip){background:#1b1a22;border-color:rgba(255,255,255,.08);color:#fff}
+:root[data-eff="dark"] .mc h3{color:#fff}
+@media(max-width:600px){.mc{padding:20px;gap:16px;grid-template-columns:42px 1fr}.mc-ic{width:42px;height:42px}}
+
+/* Avant / Après : la page défile au survol, comme les réalisations (les deux calques restent alignés) */
+.ba .layer img{object-position:top!important;transition:object-position 6s ease}
+.ba:hover .layer img{object-position:bottom!important}
+@media (prefers-reduced-motion:reduce){.ba .layer img{transition:none}}
