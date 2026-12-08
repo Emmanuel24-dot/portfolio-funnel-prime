@@ -190,7 +190,7 @@ if (vids && CONFIG.videos.length) {
     return `<div class="phone"><span class="btns" aria-hidden="true"></span><div class="bezel"><div class="screen">
       <div class="sbar" aria-hidden="true"><span>9:41</span><span class="si"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z"/></svg><span class="bat"><i></i></span></span></div>
       <span class="island" aria-hidden="true"><i></i></span>
-      <wistia-player media-id="${v.id}" aspect="${v.aspect}" player-color="8052FF"></wistia-player></div></div></div>`;
+      <wistia-player media-id="${v.id}" aspect="${v.aspect}" style="--va:${v.aspect}" player-color="8052FF"></wistia-player></div></div></div>`;
   }).join('');
 }
 
@@ -376,22 +376,29 @@ document.getElementById('quoteForm')?.addEventListener('submit', e => {
   window.open(wa(msg), '_blank', 'noopener');
 });
 
-/* ---------- Quatre étapes : l'illustration change au fil du scroll ---------- */
+/* ---------- Quatre étapes : liste numérotée à gauche, illustration à droite, timer circulaire ---------- */
 (() => {
   const box = document.getElementById('stepTabs');
   if (!box) return;
-  const steps = [...box.querySelectorAll('.sx-step')];
-  const vis = [...box.querySelectorAll('.sx-v')];
-  let cur = 0;
+  const items = [...box.querySelectorAll('.pz-i')];
+  const vis = [...box.querySelectorAll('.fig')];
   const set = i => {
-    if (i === cur) return;
-    cur = i;
-    steps.forEach((s, k) => s.classList.toggle('on', k === i));
-    vis.forEach((v, k) => { v.classList.toggle('on', k === i); v.classList.toggle('past', k < i); });
+    items.forEach((it, k) => {
+      it.classList.remove('on'); void it.offsetWidth; /* relance l'anneau */
+      it.classList.toggle('on', k === i); it.querySelector('.pz-b').setAttribute('aria-expanded', k === i);
+    });
+    vis.forEach((v, k) => {
+      v.classList.toggle('on', k === i);
+      if (k === i) { const svg = v.querySelector('svg'); if (svg) svg.replaceWith(svg.cloneNode(true)); } /* relance l'animation */
+    });
   };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.i); }),
-    { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach(s => io.observe(s));
+  /* Timer : l'anneau fait le tour du chiffre, puis on passe à l'étape suivante */
+  items.forEach((it, k) => {
+    it.querySelector('.pz-b').addEventListener('click', () => set(k));
+    it.querySelector('.pz-ring circle').addEventListener('animationend', () => { if (it.classList.contains('on')) set((k + 1) % items.length); });
+  });
+  /* le timer ne tourne que lorsque la section est visible */
+  new IntersectionObserver(e => box.classList.toggle('run', e[0].isIntersecting), { threshold: .35 }).observe(box);
 })();
 
 /* ---------- FAQ en discussion : on clique une question, Rodrigue « écrit » puis répond ---------- */
@@ -463,4 +470,71 @@ document.getElementById('quoteForm')?.addEventListener('submit', e => {
   addEventListener('scroll', upd, { passive: true });
   addEventListener('resize', upd);
   upd();
+})();
+
+/* ---------- Quatre étapes : illustrations (schémas animés) ---------- */
+(function(){
+  var M=function(c){return[['i','mail',10,10],['r',32,12,42,5,'b',2.5],['r',10,34,64,5,'g',2.5],['r',10,44,48,5,'g',2.5]]};
+  var F=[
+  {t:'Site · Funnel-Prime',n:{
+    a:{x:30,y:104,w:100,h:116,lbl:'Page d’accueil',p:[['r',10,10,30,6,'b',3],['r',58,10,8,6,'g',3],['r',70,10,8,6,'g',3],['r',82,10,8,6,'g',3],['r',10,26,80,38,'t',8],['r',18,36,44,5,'l',2.5],['r',18,46,30,4,'g',2],['r',10,72,80,5,'g',2.5],['r',10,82,56,5,'g',2.5],['r',10,94,80,14,'l',7]]},
+    s:{x:232,y:22,w:104,h:112,lbl:'Services',p:[['r',12,12,56,6,'b',3],['r',12,28,38,30,'p',8],['r',54,28,38,30,'p',8],['r',12,64,80,36,'p',8],['c',31,43,6,'l'],['c',73,43,6,'l'],['r',20,74,40,5,'b',2.5],['r',20,84,60,4,'g',2]]},
+    c:{x:232,y:192,w:104,h:112,k:'l',lbl:'Contact',p:[['r',12,12,80,22,'fw',6],['t',20,27,'06 00 00 00 00','t-d','start',8.5],['r',12,40,80,22,'fw',6],['t',20,55,'bonjour@…','t-d','start',8.5],['r',12,76,80,22,'n',11],['t',52,91,'WhatsApp','t-l','middle',8.5]]},
+    o:{cx:500,cy:164,r:42,l:['Prise de','contact']}},
+   e:[['a','r','s','l'],['a','r','c','l'],['s','r','o','l'],['c','r','o','l']]},
+  {t:'Capture · Guide gratuit',n:{
+    a:{x:24,y:98,w:100,h:130,lbl:'Page de capture',p:[['r',10,10,80,50,'p',8],['i','gift',41,26],['r',10,68,66,6,'b',3],['r',10,82,80,16,'f',8],['r',10,106,80,16,'b',8]]},
+    b:{x:186,y:98,w:112,h:130,lbl:'Formulaire relié',p:[['t',12,22,'Prénom','t-m','start',7.5],['r',12,27,88,18,'f',6],['t',18,40,'Marie','t-b','start',8.5],['t',12,60,'E-mail','t-m','start',7.5],['r',12,65,88,18,'f',6],['t',18,78,'marie@email.com','t-b','start',7.5],['r',12,96,88,22,'l',11],['t',56,111,'Je reçois le guide','t-n','middle',8]]},
+    r:{x:380,y:22,w:130,h:116,lbl:'CRM · Contacts',p:[['r',12,12,52,6,'b',3],['r',10,28,110,24,'l',8],['c',26,40,6,'n'],['r',38,34,40,5,'n',2.5],['r',92,35,22,8,'n',4],['r',10,58,110,24,'p',8],['c',26,70,6,'g'],['r',38,64,50,5,'bs',2.5],['r',10,86,110,22,'p',8],['c',26,97,6,'g'],['r',38,92,36,5,'bs',2.5]]},
+    g:{x:380,y:194,w:130,h:104,lbl:'Étiquettes',p:[['r',12,12,52,6,'b',3],['r',12,34,56,22,'p',11],['t',40,49,'prospect','t-b','middle',8],['r',74,34,44,22,'p',11],['t',96,49,'guide','t-b','middle',8],['r',12,64,56,24,'l',12],['t',40,80,'client','t-n','middle',8.5]]}},
+   e:[['a','r','b','l'],['b','r','r','l'],['b','r','g','l']]},
+  {t:'Tunnel · Formation en ligne',n:{
+    v:{x:20,y:104,w:92,h:116,lbl:'Page de vente',p:[['r',8,8,76,42,'t',8],['c',46,29,11,'l'],['i','play',43,24],['r',8,58,76,5,'g',2.5],['r',8,68,54,5,'g',2.5],['r',8,86,76,16,'l',8]]},
+    p:{x:150,y:104,w:96,h:116,k:'l',lbl:'Paiement',p:[['i','card',10,10,'nv'],['r',10,34,76,18,'fw',6],['r',10,58,35,18,'fw',6],['r',51,58,35,18,'fw',6],['r',10,88,76,20,'n',10],['t',48,102,'Payer 197 €','t-l','middle',8.5]]},
+    u:{x:312,y:20,w:100,h:116,lbl:'Upsell',p:[['i','gift',10,10],['r',10,34,80,6,'b',3],['r',10,45,52,4,'g',2],['r',10,60,80,18,'l',9],['t',50,73,'Oui, j’ajoute','t-n','middle',8],['r',10,86,80,18,'o',9],['t',50,99,'Non merci','t-m','middle',8]]},
+    d:{x:312,y:190,w:100,h:116,k:'d',lbl:'Downsell',p:[['r',10,12,54,6,'b',3],['r',10,28,80,22,'p',7],['t',16,43,'Version allégée','t-b','start',8],['r',10,58,80,5,'g',2.5],['r',10,68,56,5,'g',2.5],['r',10,86,80,18,'l',9],['t',50,99,'Choisir','t-n','middle',8]]},
+    o:{cx:522,cy:164,r:40,l:['Accès','formation']}},
+   e:[['v','r','p','l'],['p','r','u','l'],['p','r','d','l'],['u','r','o','l'],['d','r','o','l']]},
+  {t:'Automatisation · E-mails',n:{
+    o:{cx:52,cy:164,r:36,l:['Nouveau','contact']},
+    a:{x:112,y:56,w:84,h:80,lbl:'Bienvenue',p:M().concat([['r',10,58,44,13,'l',6.5],['t',32,68,'Envoyé','t-n','middle',7]])},
+    b:{x:230,y:190,w:84,h:80,lbl:'Ressource',p:M().concat([['r',10,58,44,13,'l',6.5],['t',32,68,'Envoyé','t-n','middle',7]])},
+    c:{x:348,y:56,w:84,h:80,k:'d',lbl:'Relance',p:M().concat([['r',10,58,44,13,'o',6.5],['t',32,68,'Jour 3','t-m','middle',7]])},
+    d:{x:466,y:190,w:84,h:80,k:'d',lbl:'Rappel',p:M().concat([['r',10,58,44,13,'o',6.5],['t',32,68,'Jour 5','t-m','middle',7]])},
+    g:{x:462,y:60,w:92,h:36,k:'l',p:[['t',46,23,'client ✓','t-n','middle',11.5]]}},
+   e:[['o','r','a','l'],['a','r','b','l'],['b','r','c','l'],['c','r','d','l'],['d','t','g','b']]}
+  ];
+  function I(t,x,y,c){var s='<g class="ic '+(c||'')+'" transform="translate('+x+' '+y+')">';
+    if(t=='gift')s+='<rect x="1" y="7" width="16" height="10" rx="2"/><rect x="0" y="3.5" width="18" height="4" rx="1.5"/><path d="M9 3.5V17M9 3.5C7 -1 3 0 5 3M9 3.5C11 -1 15 0 13 3"/>';
+    if(t=='card')s+='<rect x="0" y="0" width="18" height="13" rx="3"/><path d="M0 5h18M3 9.5h5"/>';
+    if(t=='mail')s+='<rect x="0" y="0" width="16" height="12" rx="2"/><path d="M1 2l7 6 7-6"/>';
+    if(t=='play')s='<path d="M'+x+' '+y+'l10 6-10 6z" fill="#fff"/>';
+    return s+(t=='play'?'':'</g>')}
+  function Q(p){var t=p[0];
+    if(t=='r')return'<rect class="p-'+p[5]+'" x="'+p[1]+'" y="'+p[2]+'" width="'+p[3]+'" height="'+p[4]+'" rx="'+(p[6]||0)+'"/>';
+    if(t=='t')return'<text class="'+p[4]+'" x="'+p[1]+'" y="'+p[2]+'" text-anchor="'+p[5]+'" style="font-size:'+p[6]+'px">'+p[3]+'</text>';
+    if(t=='c')return'<circle class="p-'+p[4]+'" cx="'+p[1]+'" cy="'+p[2]+'" r="'+p[3]+'"/>';
+    return I(p[1],p[2],p[3],p[4])}
+  function A(n,s){return s=='r'?[n.x+n.w,n.y+n.h/2]:s=='l'?[n.x,n.y+n.h/2]:s=='b'?[n.x+n.w/2,n.y+n.h]:[n.x+n.w/2,n.y]}
+  function P(p,q,vert){var x1=p[0],y1=p[1],x2=q[0],y2=q[1],k;
+    if(vert){k=(y2-y1)*.5;return'M'+x1+' '+y1+'C'+x1+' '+(y1+k)+' '+x2+' '+(y2-k)+' '+x2+' '+y2}
+    k=(x2-x1)*.5;return'M'+x1+' '+y1+'C'+(x1+k)+' '+y1+' '+(x2-k)+' '+y2+' '+x2+' '+y2}
+  function R(n,d){var o='<g transform="translate('+n.x+' '+n.y+')"><g class="n" style="--d:'+d+'s">';
+    if(n.r){var q=2*n.r;o+='<path class="br" d="M-10 -1V-10H-1M'+(q+1)+' -10H'+(q+10)+'V-1M'+(q+10)+' '+(q+1)+'V'+(q+10)+'H'+(q+1)+'M-1 '+(q+10)+'H-10V'+(q+1)+'"/><circle class="cc" cx="'+n.r+'" cy="'+n.r+'" r="'+n.r+'"/>';n.l.forEach(function(s,i){o+='<text class="ct" x="'+n.r+'" y="'+(n.r+(i-(n.l.length-1)/2)*14+4)+'" text-anchor="middle">'+s+'</text>'});return o+'</g></g>'}
+    o+='<rect class="cd '+(n.k||'')+'" width="'+n.w+'" height="'+n.h+'" rx="14"/>';n.p.forEach(function(p){o+=Q(p)});
+    if(n.lbl)o+='<text class="lbl" x="'+n.w/2+'" y="'+(n.h+20)+'" text-anchor="middle">'+n.lbl+'</text>';
+    return o+'</g></g>'}
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.fpz .fig').forEach(function(fig){
+    var g=F[+fig.dataset.g],N=g.n,dl={},s='',dots='',i=0;
+    Object.keys(N).forEach(function(k){var n=N[k];if(n.r){n.x=n.cx-n.r;n.y=n.cy-n.r;n.w=n.h=2*n.r}});
+    g.e.forEach(function(e){var a=N[e[0]],b=N[e[2]],d=(i++*.55).toFixed(2),p1=A(a,e[1]),p2=A(b,e[3]),p=P(p1,p2,e[1]=='t'||e[1]=='b');
+      if(dl[e[2]]==null)dl[e[2]]=+d+.6;
+      s+='<path class="ed" pathLength="1" d="'+p+'" style="--d:'+d+'s"/><path class="fl" pathLength="1" d="'+p+'" style="--d:'+(+d+1)+'s"/>';dots+='<circle class="gd" cx="'+p1[0]+'" cy="'+p1[1]+'" r="5" style="--d:'+d+'s"/><circle class="hl" cx="'+p2[0]+'" cy="'+p2[1]+'" r="5" style="--d:'+(+d+1)+'s"/><circle class="gd e" cx="'+p2[0]+'" cy="'+p2[1]+'" r="5" style="--d:'+d+'s"/>';
+      if(0){var b0=(+d+1.2)+'s';s+='<circle class="pls" r="4.5" opacity="0"><animateMotion dur="2.8s" begin="'+b0+'" repeatCount="indefinite" path="'+p+'"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.8s" begin="'+b0+'" repeatCount="indefinite"/></circle>'}});
+    Object.keys(N).forEach(function(k){s+=R(N[k],dl[k]||0)});s+=dots;
+    fig.innerHTML='<div class="wb"><b>'+g.t+'</b><span class="st"><i></i>En ligne</span><span class="pub">Publier</span></div><div class="cv"><svg viewBox="0 0 600 330" role="img" aria-label="Illustration : '+g.t+'">'+s+'</svg></div>';
+    var svg=fig.querySelector('svg');svg.pauseAnimations&&svg.pauseAnimations();
+    new IntersectionObserver(function(e){var v=e[0].isIntersecting;fig.classList.toggle('play',v);if(svg.pauseAnimations)v?svg.unpauseAnimations():svg.pauseAnimations()},{threshold:.3}).observe(fig);
+  });
 })();
