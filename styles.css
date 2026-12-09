@@ -1675,3 +1675,15 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 :root .hero .rot .tile+.tile{background:linear-gradient(225deg,#F2F0F7 0%,#ECE7F8 30%,#D2C3FA 62%,#8763F5 100%)!important}
 :root .hero .rot .tile{background:linear-gradient(225deg,#fff 0%,#F3EEFF 18%,#B9A0FF 50%,#8052FF 80%,#6A3BF0 100%)!important}
 :root .hero .rot .tile+.tile{background:linear-gradient(225deg,#F2F0F7 0%,#E9E2FB 18%,#AE93FB 50%,#7A4CF8 80%,#6233E8 100%)!important}
+/* tuiles logos : dégradé transparent */
+:root:not(#_) .hero .rot .tile{background:linear-gradient(225deg,transparent 0%,transparent 30%,rgba(128,82,255,.28) 60%,rgba(128,82,255,.7) 100%)!important}
+:root:not(#_) .hero .rot .tile+.tile{background:linear-gradient(225deg,transparent 0%,transparent 30%,rgba(106,59,240,.25) 60%,rgba(106,59,240,.6) 100%)!important}
+/* tuiles logos : violet uniquement dans le coin bas-gauche, reste transparent */
+:root:not(#_) .hero .rot .tile{background:radial-gradient(circle at 0% 100%,rgba(128,82,255,.8) 0%,rgba(128,82,255,.35) 30%,transparent 60%)!important}
+:root:not(#_) .hero .rot .tile+.tile{background:radial-gradient(circle at 0% 100%,rgba(106,59,240,.7) 0%,rgba(106,59,240,.3) 30%,transparent 60%)!important}
+/* tuiles logos : blanc, avec fondu transparent dans le coin bas-gauche */
+:root:not(#_) .hero .rot .tile{background:linear-gradient(225deg,#fff 0%,#fff 40%,rgba(255,255,255,.55) 70%,rgba(255,255,255,0) 100%)!important}
+:root:not(#_) .hero .rot .tile+.tile{background:linear-gradient(225deg,#F2F0F7 0%,#F2F0F7 40%,rgba(242,240,247,.55) 70%,rgba(242,240,247,0) 100%)!important}
+/* CTA final : sans fond, se fond dans la page */
+:root:not(#_) .final.fdark,:root[data-eff="dark"]:not(#_) .final.fdark{background:transparent!important;box-shadow:none!important;border:0!important}
+:root:not(#_) .final.fdark::before,:root[data-eff="dark"]:not(#_) .final.fdark::before{background:none!important}
