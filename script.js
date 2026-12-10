@@ -122,7 +122,7 @@ showAll.onclick = () => {
 const stage = document.getElementById('stage');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mobile = () => stage.clientWidth < 700;
-const RING = 20;                                       // cartes réparties sur le cylindre
+const RING = 16;                                       // cartes réparties sur le cylindre
 const deck = []; while (deck.length < RING) deck.push(...P.map((p, i) => i));
 deck.length = RING;
 stage.innerHTML = '<div class="ring">' + deck.map(pi => {

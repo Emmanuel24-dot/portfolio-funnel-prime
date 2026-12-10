@@ -1738,3 +1738,25 @@ footer.foot .fcard{border-radius:0 0 32px 32px}
 footer.foot .fcard::before{display:none}
 .fx .fx-ghost{background:#1d1b27}
 .fx .fx-ghost:hover{background:#272435}
+/* CTA final : motif chevrons (remplace l'arc) */
+.fx{background:
+  radial-gradient(ellipse 28% 45% at 14% 0%,rgba(214,198,255,.35),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.035) 60px,rgba(255,255,255,0) 130px,rgba(0,0,0,.08) 190px,rgba(255,255,255,0) 250px),
+  linear-gradient(135deg,#2a1f4d 0%,#1a1530 45%,#111016 100%)!important}
+.fx-pat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fx-pat .b{fill:none;stroke:url(#fxb);stroke-width:70;stroke-linejoin:round}
+.fx-pat .l{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fx{background:
+  linear-gradient(180deg,transparent 62%,#111016 100%),
+  radial-gradient(ellipse 28% 45% at 14% 0%,rgba(214,198,255,.35),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.035) 60px,rgba(255,255,255,0) 130px,rgba(0,0,0,.08) 190px,rgba(255,255,255,0) 250px),
+  linear-gradient(135deg,#2a1f4d 0%,#1a1530 45%,#111016 100%)!important}
+.fx .fx-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fx .fx-ghost:hover{background:rgba(255,255,255,.14)}
+/* chevrons plus discrets */
+.fx-pat{opacity:.45}
+/* branches larges */
+.fx-pat .b{stroke-width:190}
+.fx-pat .l{display:none}
+.fx-pat .b{stroke-linejoin:miter;stroke-miterlimit:10}
+.fx-pat .f{fill:url(#fxb);stroke:none}
