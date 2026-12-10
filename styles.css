@@ -1760,3 +1760,7 @@ footer.foot .fcard::before{display:none}
 .fx-pat .l{display:none}
 .fx-pat .b{stroke-linejoin:miter;stroke-miterlimit:10}
 .fx-pat .f{fill:url(#fxb);stroke:none}
+/* CTA final : fond noir du footer, sans lumières */
+.fx{background:#111016!important}
+:root:not(#_) .fx .fx-main{box-shadow:none}
+:root:not(#_) .btn.talk{font-weight:600}
