@@ -1687,3 +1687,27 @@ body :is(b,strong):not(:is(h1,h2,h3,h4) *){font-weight:500}
 /* CTA final : sans fond, se fond dans la page */
 :root:not(#_) .final.fdark,:root[data-eff="dark"]:not(#_) .final.fdark{background:transparent!important;box-shadow:none!important;border:0!important}
 :root:not(#_) .final.fdark::before,:root[data-eff="dark"]:not(#_) .final.fdark::before{background:none!important}
+/* tuiles logos : retour au blanc uni */
+:root:not(#_) .hero .rot .tile{background:#fff!important}
+:root:not(#_) .hero .rot .tile+.tile{background:#F2F0F7!important}
+
+/* espacement égal entre sections */
+.section{padding:80px 0}
+@media(max-width:700px){.section{padding:56px 0}}
+:root:not(#_) .final.fdark{padding:0 24px!important}
+@media(max-width:700px){:root:not(#_) .final.fdark{padding:0 18px!important}}
+
+/* titres à partir de la section 2 un peu plus petits */
+.section h2,.cmp-head h2,.cx-side h2{font-size:clamp(26px,3.6vw,44px)}
+:root:not(#_) .final.fdark h2{font-size:clamp(30px,4.6vw,56px)}
+
+/* boutons talk un peu plus petits */
+.btn.talk{padding:9px 8px 9px 20px;font-size:13.5px;gap:12px}
+.btn.talk .ar{width:28px;height:28px}
+.hero .cta .btn.talk{height:46px;padding:0 9px 0 24px;font-size:14.5px}
+
+/* hover : rester violet (sauf hero) */
+:root:not(#_) .btn.talk:hover,:root:not(#_) .final.fdark .btn.talk:hover,:root[data-eff="dark"]:not(#_) .final.fdark .btn.talk:hover{background:#6A3BF0;color:#fff;box-shadow:none}
+:root:not(#_) .btn.talk:hover .ar{background:rgba(255,255,255,.22)}
+:root:not(#_) .hero .cta .btn.talk:hover{background:#fff;color:#8052FF}
+:root:not(#_) .hero .cta .btn.talk:hover .ar{background:rgba(128,82,255,.14)}
